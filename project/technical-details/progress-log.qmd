@@ -4,22 +4,27 @@ title: "Progress log"
 
 Use this page to track your progress and keep a log of your contributions to the project, please update this each time you work on your project, it is generally a good habit to adopt.
 
-If you are working as a team, at the end, you can duplicate the project and add it to your individual portfolio websites. If you do, you **MUST** retain attribution to your teammates. Removing attribution would constitute plagiarism.
 
 ## To-do
 
-* [ ] Explore possible topics by brainstorming with GPT 
-* [ ] write a technical methods sections for K-means
-* [ ] write a technical methods sections for PCA
+* [ ] supervieds
+    * [ ] binary: before vs after declaration
+    * [ ] multi: states or years??
+    * [ ] regression is not relevent to the questions, for now. 
+* [ ] unsupervised
 
+
+
+#### Talking to myself section (aka thoughts train dump)
 
 - Data collecting
     - metadata
-        - from 1765 yyo 1774 --> 10 years
-        - will take too long to do 5000 so will have metadata downloaded year by year. 
+        - ~~ from 1765 yyo 1774 --> 10 years ~~
+        - from 1771 - 1775 -- > before declaration (CHECKED will rerun if have time to see if we could get more data. currently it's a lot with the timeout. LOC website is very unstable, as always been. )
+        - from 1777 - 1781 -- > after declaration
+        - download 5 years at once, then do another five years later. 
     - txt files
-        - about 6000, each at about 10Kb - storage cleared
-        should i do only front page tho T^T. let's do front page so 2000
+        - nope we're back to 6000 so there can be more when split for training. 
         - download with links from metadata
-    - cleaninf file written
+    - cleaninf file written, wait for csv to test. 
 
