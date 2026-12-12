@@ -9,4 +9,4 @@ In this section, provide a high-level overview for technical staff, summarizing 
 This overview should give technical staff a clear understanding of the context and importance of the work, while guiding them on what to focus on in the details that follow.
 
 
-
+One of the challenges when it comes to archival work is working with incomplete artifacts such as a text-based artifact (newspaper, book, letters, etc.) that only several pages have survived. We want to developed a method to recognized pattern in existed text using newspaper. 

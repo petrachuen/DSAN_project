@@ -1,7 +1,5 @@
 # Summary
 
-This section should be written for a **technical audience**, focusing on detailed analysis, factual reporting, and clear presentation of data. The following serves as a guide, but feel free to adjust as needed.
-
 ## Challenges
 
 - Discuss any technical challenges faced during the project, such as data limitations, computational issues, or obstacles encountered during analysis.

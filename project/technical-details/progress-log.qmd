@@ -12,36 +12,14 @@ If you are working as a team, at the end, you can duplicate the project and add 
 * [ ] write a technical methods sections for K-means
 * [ ] write a technical methods sections for PCA
 
-... etc 
 
-## Member-1:
+- Data collecting
+    - metadata
+        - from 1765 yyo 1774 --> 10 years
+        - will take too long to do 5000 so will have metadata downloaded year by year. 
+    - txt files
+        - about 6000, each at about 10Kb - storage cleared
+        should i do only front page tho T^T. let's do front page so 2000
+        - download with links from metadata
+    - cleaninf file written
 
-Provide their name, a link to their "About Me" page.
-
-Also, describe a log of their project roles.
-
-**Weekly project contribution log:**
-
-
-**T: 10-15-2024** 
-
-* [x] Coordinate with team member to set up weekly meeting time 
-
-
-**M: 10-14-2024** 
-
-* [x] Do a first draft of the project landing page 
-
-
-## Member-2
-
-Provide their name, a link to their "About Me" page.
-
-Also, describe a log of their project roles.
-
-**Weekly project contribution log:**
-
-
-**W: 10-16-2024** 
-
-* [x] Attend first group meeting
