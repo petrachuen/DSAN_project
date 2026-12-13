@@ -1,14 +1,6 @@
-# Instructions 
-
-`Note`: You should remove these instructions once you have read and understood them. They should not be included in your final submission.
-
-`Remember:` Exactly what do you put on this page will be specific you your project and data. Some things might "make more sense" on one page rather than another, depending on your workflow. Organize your project in a logical way that makes the most sense to you.  
-
 ## Suggested page structure
 
 Here’s one suggested structure for organizing your technical pages. You can adjust this as needed:
-
-`Audience`:Remember that these are written for a technical audience. Assume they have completed the DSAN program, but would appreciate refreshers of the important concepts. 
 
 - **Introduction and Motivation:** Briefly outline your plan. What are you doing on this page, and why? Provide context and explain the goals of your analysis.
 - **Overview of Methods:** Give a concise explanation of the methods used. For example, if using K-Means clustering, describe what it is, how it works, the inputs and outputs, and key hyperparameters.

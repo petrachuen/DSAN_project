@@ -9,7 +9,7 @@ Use this page to track your progress and keep a log of your contributions to the
 
 * [ ] supervieds
     * [ ] binary: before vs after declaration
-    * [ ] multi: states or years??
+    * [ ] multi: ~~states or~~ years??. actually month is pretty interesting. see if we could get some seasonal stuff.
     * [ ] regression is not relevent to the questions, for now. 
 * [ ] unsupervised
 
@@ -20,11 +20,13 @@ Use this page to track your progress and keep a log of your contributions to the
 - Data collecting
     - metadata
         - ~~ from 1765 yyo 1774 --> 10 years ~~
-        - from 1771 - 1775 -- > before declaration (CHECKED will rerun if have time to see if we could get more data. currently it's a lot with the timeout. LOC website is very unstable, as always been. )
+        - from 1771 - 1775 -- > before declaration (CHECKED will rerun if have time to see if we could get more data. currently it's a lot with the timeout. LOC website is very unstable, as always been.)
         - from 1777 - 1781 -- > after declaration
         - download 5 years at once, then do another five years later. 
     - txt files
-        - nope we're back to 6000 so there can be more when split for training. 
+        - ~~nope we're back to 6000 so there can be more when split for training. ~~
+        - doing front pages
         - download with links from metadata
     - cleaninf file written, wait for csv to test. 
+    - will need to add to the stopword list later. right now the word 'shall' is still there when it does absolute nothing. 
 
