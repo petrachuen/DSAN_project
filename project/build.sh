@@ -47,12 +47,29 @@ fi
 
 
 
+# domain setting
+REMOTE_USER="gseaivzfgk"
+REMOTE_HOST="pchuen.georgetown.domains"
+REMOTE_PATH="public_html/project/" 
+SSH_PORT="22" #
 
 # PUSH WEBSITE TO GU DOMAINS 
-printf 'Would you like to push to GU domains? (y/n)? '
-# read answer
-if [ "$answer" != "${answer#[Yy]}" ] ;then 
-    rsync -alvr --delete _site/* jfhgeorg@gtown.reclaimhosting.com:/home/jfhgeorg/public_html/dsan-5000/
+printf 'Would you like to push the website: (y/n)? '
+read -r answer
+if [ "$answer" != "${answer#[Yy]}" ]; then
+
+    if [ "$REMOTE_USER" = "your_username" ]; then
+        echo "ERROR: fill in REMOTE_USER, REMOTE_HOST and REMOTE_PATH at the top of build-and-deploy.sh"
+        exit 1
+    fi
+
+    echo ">>> Pushing _site to $REMOTE_USER@$REMOTE_HOST:$REMOTE_PATH"
+    if [ -z "$SSH_PORT" ] || [ "$SSH_PORT" = "22" ]; then
+        rsync -avz --delete _site/ "$REMOTE_USER@$REMOTE_HOST:$REMOTE_PATH"
+    else
+        rsync -avz --delete --rsh="ssh -p $SSH_PORT" _site/ "$REMOTE_USER@$REMOTE_HOST:$REMOTE_PATH"
+    fi
+
 else
-    echo NOT PUSHING TO GU DOMAINS!
+    echo "not pushing"
 fi
