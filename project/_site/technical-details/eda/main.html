@@ -227,7 +227,6 @@ window.Quarto = {
   <ul class="collapse">
   <li><a href="#most-frequent-words" id="toc-most-frequent-words" class="nav-link" data-scroll-target="#most-frequent-words">Most frequent words</a></li>
   <li><a href="#words-that-distinguish-the-two-periods" id="toc-words-that-distinguish-the-two-periods" class="nav-link" data-scroll-target="#words-that-distinguish-the-two-periods">Words that distinguish the two periods</a></li>
-  <li><a href="#page-features-by-period-and-by-year" id="toc-page-features-by-period-and-by-year" class="nav-link" data-scroll-target="#page-features-by-period-and-by-year">Page features by period and by year</a></li>
   <li><a href="#crosstab-newspaper-year" id="toc-crosstab-newspaper-year" class="nav-link" data-scroll-target="#crosstab-newspaper-year">Crosstab: newspaper × year</a></li>
   </ul></li>
   <li><a href="#data-distribution-and-normalization" id="toc-data-distribution-and-normalization" class="nav-link" data-scroll-target="#data-distribution-and-normalization">Data distribution and normalization</a></li>
@@ -353,26 +352,25 @@ window.Quarto = {
 <span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> short_title(t, max_len<span class="op">=</span><span class="dv">35</span>):</span>
 <span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>    t <span class="op">=</span> t.replace(<span class="st">"_"</span>, <span class="st">" "</span>).replace(<span class="st">" ,"</span>, <span class="st">","</span>)</span>
 <span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>    t <span class="op">=</span> t.split(<span class="st">","</span>)[<span class="dv">0</span>].strip()</span>
-<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>    t <span class="op">=</span> t[<span class="dv">4</span>:] <span class="cf">if</span> t.lower().startswith(<span class="st">"the "</span>) <span class="cf">else</span> t</span>
-<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> t <span class="cf">if</span> <span class="bu">len</span>(t) <span class="op">&lt;=</span> max_len <span class="cf">else</span> t[: max_len <span class="op">-</span> <span class="dv">1</span>] <span class="op">+</span> <span class="st">"…"</span></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> t <span class="cf">if</span> <span class="bu">len</span>(t) <span class="op">&lt;=</span> max_len <span class="cf">else</span> t[: max_len <span class="op">-</span> <span class="dv">1</span>] <span class="op">+</span> <span class="st">"…"</span></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>df[<span class="st">"paper"</span>] <span class="op">=</span> df[<span class="st">"title"</span>].<span class="bu">apply</span>(short_title)</span>
-<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>df[<span class="st">"date"</span>] <span class="op">=</span> pd.to_datetime(df[<span class="st">"date"</span>].astype(<span class="bu">str</span>), <span class="bu">format</span><span class="op">=</span><span class="st">"%Y%m</span><span class="sc">%d</span><span class="st">"</span>)</span>
-<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>df[<span class="st">"year"</span>] <span class="op">=</span> df[<span class="st">"year"</span>].astype(<span class="bu">int</span>)</span>
-<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a>df[<span class="st">"month"</span>] <span class="op">=</span> df[<span class="st">"month"</span>].astype(<span class="bu">int</span>)</span>
-<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a>df[<span class="st">"declaration"</span>] <span class="op">=</span> pd.Categorical(df[<span class="st">"declaration"</span>], categories<span class="op">=</span>[<span class="st">"pre"</span>, <span class="st">"post"</span>], ordered<span class="op">=</span><span class="va">True</span>)</span>
-<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a>df[<span class="st">"n_words"</span>] <span class="op">=</span> df[<span class="st">"word_list"</span>].<span class="bu">apply</span>(<span class="bu">len</span>)</span>
-<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a>df[<span class="st">"n_unique"</span>] <span class="op">=</span> df[<span class="st">"word_list"</span>].<span class="bu">apply</span>(<span class="kw">lambda</span> w: <span class="bu">len</span>(<span class="bu">set</span>(w)))</span>
-<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a>df[<span class="st">"ttr"</span>] <span class="op">=</span> np.where(df[<span class="st">"n_words"</span>] <span class="op">&gt;</span> <span class="dv">0</span>, df[<span class="st">"n_unique"</span>] <span class="op">/</span> df[<span class="st">"n_words"</span>].clip(lower<span class="op">=</span><span class="dv">1</span>), np.nan)</span>
-<span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a>df[<span class="st">"mean_word_len"</span>] <span class="op">=</span> df[<span class="st">"word_list"</span>].<span class="bu">apply</span>(<span class="kw">lambda</span> w: np.mean([<span class="bu">len</span>(x) <span class="cf">for</span> x <span class="kw">in</span> w]) <span class="cf">if</span> w <span class="cf">else</span> np.nan)</span>
-<span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a>df[<span class="st">"days_from_decl"</span>] <span class="op">=</span> (df[<span class="st">"date"</span>] <span class="op">-</span> DECLARATION).dt.days</span>
-<span id="cb2-23"><a href="#cb2-23" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-24"><a href="#cb2-24" aria-hidden="true" tabindex="-1"></a>NUMERIC <span class="op">=</span> [<span class="st">"n_words"</span>, <span class="st">"n_unique"</span>, <span class="st">"ttr"</span>, <span class="st">"mean_word_len"</span>]</span>
-<span id="cb2-25"><a href="#cb2-25" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span><span class="bu">len</span>(df)<span class="sc">:,}</span><span class="ss"> pages | </span><span class="sc">{</span>df[<span class="st">'paper'</span>]<span class="sc">.</span>nunique()<span class="sc">}</span><span class="ss"> newspapers | "</span></span>
-<span id="cb2-26"><a href="#cb2-26" aria-hidden="true" tabindex="-1"></a>      <span class="ss">f"</span><span class="sc">{</span>df[<span class="st">'date'</span>]<span class="sc">.</span><span class="bu">min</span>()<span class="sc">:</span><span class="op">%</span>d <span class="op">%</span>b <span class="op">%</span>Y<span class="sc">}</span><span class="ss"> to </span><span class="sc">{</span>df[<span class="st">'date'</span>]<span class="sc">.</span><span class="bu">max</span>()<span class="sc">:</span><span class="op">%</span>d <span class="op">%</span>b <span class="op">%</span>Y<span class="sc">}</span><span class="ss">"</span>)</span>
-<span id="cb2-27"><a href="#cb2-27" aria-hidden="true" tabindex="-1"></a>df[[<span class="st">"paper"</span>, <span class="st">"date"</span>, <span class="st">"year"</span>, <span class="st">"month"</span>, <span class="st">"declaration"</span>] <span class="op">+</span> NUMERIC].head()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>df[<span class="st">"paper"</span>] <span class="op">=</span> df[<span class="st">"title"</span>].<span class="bu">apply</span>(short_title)</span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>df[<span class="st">"date"</span>] <span class="op">=</span> pd.to_datetime(df[<span class="st">"date"</span>].astype(<span class="bu">str</span>), <span class="bu">format</span><span class="op">=</span><span class="st">"%Y%m</span><span class="sc">%d</span><span class="st">"</span>)</span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>df[<span class="st">"year"</span>] <span class="op">=</span> df[<span class="st">"year"</span>].astype(<span class="bu">int</span>)</span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>df[<span class="st">"month"</span>] <span class="op">=</span> df[<span class="st">"month"</span>].astype(<span class="bu">int</span>)</span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a>df[<span class="st">"declaration"</span>] <span class="op">=</span> pd.Categorical(df[<span class="st">"declaration"</span>], categories<span class="op">=</span>[<span class="st">"pre"</span>, <span class="st">"post"</span>], ordered<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a>df[<span class="st">"n_words"</span>] <span class="op">=</span> df[<span class="st">"word_list"</span>].<span class="bu">apply</span>(<span class="bu">len</span>)</span>
+<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a>df[<span class="st">"n_unique"</span>] <span class="op">=</span> df[<span class="st">"word_list"</span>].<span class="bu">apply</span>(<span class="kw">lambda</span> w: <span class="bu">len</span>(<span class="bu">set</span>(w)))</span>
+<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a>df[<span class="st">"ttr"</span>] <span class="op">=</span> np.where(df[<span class="st">"n_words"</span>] <span class="op">&gt;</span> <span class="dv">0</span>, df[<span class="st">"n_unique"</span>] <span class="op">/</span> df[<span class="st">"n_words"</span>].clip(lower<span class="op">=</span><span class="dv">1</span>), np.nan)</span>
+<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a>df[<span class="st">"mean_word_len"</span>] <span class="op">=</span> df[<span class="st">"word_list"</span>].<span class="bu">apply</span>(<span class="kw">lambda</span> w: np.mean([<span class="bu">len</span>(x) <span class="cf">for</span> x <span class="kw">in</span> w]) <span class="cf">if</span> w <span class="cf">else</span> np.nan)</span>
+<span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a>df[<span class="st">"days_from_decl"</span>] <span class="op">=</span> (df[<span class="st">"date"</span>] <span class="op">-</span> DECLARATION).dt.days</span>
+<span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-23"><a href="#cb2-23" aria-hidden="true" tabindex="-1"></a>NUMERIC <span class="op">=</span> [<span class="st">"n_words"</span>, <span class="st">"n_unique"</span>, <span class="st">"ttr"</span>, <span class="st">"mean_word_len"</span>]</span>
+<span id="cb2-24"><a href="#cb2-24" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span><span class="bu">len</span>(df)<span class="sc">:,}</span><span class="ss"> pages | </span><span class="sc">{</span>df[<span class="st">'paper'</span>]<span class="sc">.</span>nunique()<span class="sc">}</span><span class="ss"> newspapers | "</span></span>
+<span id="cb2-25"><a href="#cb2-25" aria-hidden="true" tabindex="-1"></a>      <span class="ss">f"</span><span class="sc">{</span>df[<span class="st">'date'</span>]<span class="sc">.</span><span class="bu">min</span>()<span class="sc">:</span><span class="op">%</span>d <span class="op">%</span>b <span class="op">%</span>Y<span class="sc">}</span><span class="ss"> to </span><span class="sc">{</span>df[<span class="st">'date'</span>]<span class="sc">.</span><span class="bu">max</span>()<span class="sc">:</span><span class="op">%</span>d <span class="op">%</span>b <span class="op">%</span>Y<span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb2-26"><a href="#cb2-26" aria-hidden="true" tabindex="-1"></a>df[[<span class="st">"paper"</span>, <span class="st">"date"</span>, <span class="st">"year"</span>, <span class="st">"month"</span>, <span class="st">"declaration"</span>] <span class="op">+</span> NUMERIC].head()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>1,830 pages | 16 newspapers | 03 Jan 1771 to 29 Dec 1781</code></pre>
 </div>
@@ -463,7 +461,7 @@ window.Quarto = {
 </div>
 </div>
 <p>Every page has a title and date, because both come from the file name during cleaning. The only values that could be missing are <code>ttr</code> and <code>mean_word_len</code>, for a page where <strong>no</strong> words survived cleaning. The table above shows no missing values, and the next cell confirms there are no empty pages.</p>
-<div id="8661808f" class="cell" data-execution_count="4">
+<div id="8661808f" class="cell" data-execution_count="3">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>empty <span class="op">=</span> (df[<span class="st">"n_words"</span>] <span class="op">==</span> <span class="dv">0</span>).<span class="bu">sum</span>()</span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>very_short <span class="op">=</span> (df[<span class="st">"n_words"</span>] <span class="op">&lt;</span> <span class="dv">20</span>).<span class="bu">sum</span>()</span>
 <span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Pages with no words after cleaning: </span><span class="sc">{</span>empty<span class="sc">}</span><span class="ss">"</span>)</span>
@@ -478,12 +476,12 @@ Pages with fewer than 20 words:     2 (0.1%)</code></pre>
 <h2 class="anchored" data-anchor-id="univariate-analysis">Univariate analysis</h2>
 <section id="numerical-variables" class="level3">
 <h3 class="anchored" data-anchor-id="numerical-variables">Numerical variables</h3>
-<div id="0f688ef2" class="cell" data-execution_count="5">
+<div id="0f688ef2" class="cell" data-execution_count="4">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>summary <span class="op">=</span> df[NUMERIC].describe().T</span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>summary[<span class="st">"median"</span>] <span class="op">=</span> df[NUMERIC].median()</span>
 <span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>summary[<span class="st">"skewness"</span>] <span class="op">=</span> df[NUMERIC].skew()</span>
 <span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>summary[[<span class="st">"count"</span>, <span class="st">"mean"</span>, <span class="st">"median"</span>, <span class="st">"std"</span>, <span class="st">"min"</span>, <span class="st">"max"</span>, <span class="st">"skewness"</span>]]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-display" data-execution_count="5">
+<div class="cell-output cell-output-display" data-execution_count="4">
 <div>
 
 
@@ -547,7 +545,7 @@ Pages with fewer than 20 words:     2 (0.1%)</code></pre>
 </div>
 </div>
 </div>
-<div id="fb9fc17f" class="cell" data-execution_count="6">
+<div id="fb9fc17f" class="cell" data-execution_count="5">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>labels <span class="op">=</span> {<span class="st">"n_words"</span>: <span class="st">"Words per page"</span>, <span class="st">"n_unique"</span>: <span class="st">"Distinct words per page"</span>,</span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>          <span class="st">"ttr"</span>: <span class="st">"Type–token ratio"</span>, <span class="st">"mean_word_len"</span>: <span class="st">"Mean word length (characters)"</span>}</span>
 <span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>fig, axes <span class="op">=</span> plt.subplots(<span class="dv">1</span>, <span class="dv">4</span>, figsize<span class="op">=</span>(<span class="dv">18</span>, <span class="fl">3.8</span>))</span>
@@ -558,7 +556,8 @@ Pages with fewer than 20 words:     2 (0.1%)</code></pre>
 <span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>    ax.axvline(x.median(), color<span class="op">=</span><span class="st">"black"</span>, lw<span class="op">=</span><span class="fl">1.2</span>, ls<span class="op">=</span><span class="st">"--"</span>, label<span class="op">=</span><span class="ss">f"median </span><span class="sc">{</span>x<span class="sc">.</span>median()<span class="sc">:.2f}</span><span class="ss">"</span>)</span>
 <span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a>    ax.<span class="bu">set</span>(title<span class="op">=</span>labels[col], xlabel<span class="op">=</span>labels[col], ylabel<span class="op">=</span><span class="st">"Pages"</span>)</span>
 <span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a>    ax.legend(fontsize<span class="op">=</span><span class="dv">8</span>)</span>
-<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()<span class="op">;</span> plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()</span>
+<span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display">
 <div>
 <figure class="figure">
@@ -572,7 +571,7 @@ Pages with fewer than 20 words:     2 (0.1%)</code></pre>
 </section>
 <section id="categorical-variables" class="level3">
 <h3 class="anchored" data-anchor-id="categorical-variables">Categorical variables</h3>
-<div id="017fa7ca" class="cell" data-execution_count="7">
+<div id="017fa7ca" class="cell" data-execution_count="6">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>fig, axes <span class="op">=</span> plt.subplots(<span class="dv">1</span>, <span class="dv">3</span>, figsize<span class="op">=</span>(<span class="dv">18</span>, <span class="dv">4</span>), gridspec_kw<span class="op">=</span>{<span class="st">"width_ratios"</span>: [<span class="dv">1</span>, <span class="fl">2.2</span>, <span class="fl">2.2</span>]})</span>
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>counts <span class="op">=</span> df[<span class="st">"declaration"</span>].value_counts().reindex([<span class="st">"pre"</span>, <span class="st">"post"</span>])</span>
@@ -604,7 +603,7 @@ Pages with fewer than 20 words:     2 (0.1%)</code></pre>
 <li><strong>Year:</strong> coverage grows over time, from 32 pages in 1771 to 322 in 1779. The early 1770s are the thinnest part of the data.</li>
 <li><strong>Month:</strong> months are fairly even, at roughly 130–170 pages each.</li>
 </ul>
-<div id="3dcc18ee" class="cell" data-execution_count="8">
+<div id="3dcc18ee" class="cell" data-execution_count="7">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>paper_counts <span class="op">=</span> df.groupby([<span class="st">"paper"</span>, <span class="st">"declaration"</span>], observed<span class="op">=</span><span class="va">True</span>).size().unstack(fill_value<span class="op">=</span><span class="dv">0</span>)</span>
 <span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>paper_counts[<span class="st">"total"</span>] <span class="op">=</span> paper_counts.<span class="bu">sum</span>(axis<span class="op">=</span><span class="dv">1</span>)</span>
 <span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>paper_counts <span class="op">=</span> paper_counts.sort_values(<span class="st">"total"</span>)</span>
@@ -640,7 +639,7 @@ Newspapers in both periods:                       5</code></pre>
 <section id="most-frequent-words" class="level3">
 <h3 class="anchored" data-anchor-id="most-frequent-words">Most frequent words</h3>
 <p>Words are counted with scikit-learn’s <code>CountVectorizer</code>. The word lists are already tokenized, so an identity analyzer is passed in to use them as-is, with no further splitting.</p>
-<div id="1f053475" class="cell" data-execution_count="9">
+<div id="1f053475" class="cell" data-execution_count="8">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> identity(tokens):</span>
 <span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> tokens</span>
 <span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -663,7 +662,7 @@ Words used only once in the whole corpus: 4,121 (27% of the vocabulary)</code></
 </div>
 </div>
 <p>The cleaned corpus contains <strong>461,977 words</strong> drawn from a vocabulary of <strong>15,382 distinct words</strong>. More than a quarter of that vocabulary (4,121 words, 27%) appears only once. These are typically rare words, names that happen to be dictionary words, and OCR errors. This long tail is why the modeling pages drop words that appear on fewer than five pages.</p>
-<div id="776a0af0" class="cell" data-execution_count="10">
+<div id="776a0af0" class="cell" data-execution_count="9">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> top_n(c, n<span class="op">=</span><span class="dv">20</span>):</span>
 <span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>    idx <span class="op">=</span> np.argsort(c)[::<span class="op">-</span><span class="dv">1</span>][:n]</span>
 <span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> pd.Series(c[idx] <span class="op">/</span> c.<span class="bu">sum</span>() <span class="op">*</span> <span class="dv">10_000</span>, index<span class="op">=</span>vocab[idx])   <span class="co"># per 10,000 words</span></span>
@@ -698,7 +697,7 @@ Words used only once in the whole corpus: 4,121 (27% of the vocabulary)</code></
 <p><span class="math display">\[\delta_w = \log\frac{y^{post}_w + \alpha_w}{n^{post} + \alpha_0 - y^{post}_w - \alpha_w}
           - \log\frac{y^{pre}_w + \alpha_w}{n^{pre} + \alpha_0 - y^{pre}_w - \alpha_w}\]</span></p>
 <p>Here <span class="math inline">\(y_w\)</span> is the word’s count in each period and <span class="math inline">\(n\)</span> is the period’s total word count. The prior <span class="math inline">\(\alpha_w\)</span> is proportional to the word’s frequency in the whole corpus, which shrinks the estimates for rare words, so a word seen 3 times in one period and never in the other does not come out on top. Dividing <span class="math inline">\(\delta_w\)</span> by its estimated standard deviation gives a z-score A positive values mark <em>post</em> words, negative values <em>pre</em> words. <span class="math inline">\(|z| &gt; 1.96\)</span> corresponds to the usual 5% level for a single word, but with thousands of words tested, the ranking matters more than the threshold.</p>
-<div id="e3856c2b" class="cell" data-execution_count="11">
+<div id="e3856c2b" class="cell" data-execution_count="10">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> log_odds_dirichlet(y_a, y_b, prior_scale<span class="op">=</span><span class="va">None</span>):</span>
 <span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>    <span class="co"># z-scores of log-odds ratios with an informative Dirichlet prior (Monroe et al., 2008).</span></span>
 <span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Positive = characteristic of group a.</span></span>
@@ -743,61 +742,28 @@ Words used only once in the whole corpus: 4,121 (27% of the vocabulary)</code></
 <li><strong>After the Declaration</strong>, the most distinctive words are the vocabulary of <strong>war</strong>: <code>enemy</code>, <code>army</code>, <code>fleet</code>, <code>war</code>, <code>corps</code>, <code>militia</code>, <code>privateer</code>, <code>vessel</code>, <code>convoy</code>, <code>rank</code>, <code>honor</code>. We also noticed the words that suggested <em>wartime economy</em>: <code>money</code>, <code>depreciation</code>, <code>value</code>, <code>debt</code>, <code>loss</code>. <code>Depreciation</code> refers to the collapse in value of the Continental currency in the late 1770s.</li>
 </ul>
 </section>
-<section id="page-features-by-period-and-by-year" class="level3">
-<h3 class="anchored" data-anchor-id="page-features-by-period-and-by-year">Page features by period and by year</h3>
-<div id="b1ac93f0" class="cell" data-execution_count="12">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>fig, axes <span class="op">=</span> plt.subplots(<span class="dv">2</span>, <span class="dv">2</span>, figsize<span class="op">=</span>(<span class="dv">16</span>, <span class="dv">9</span>))</span>
-<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> row, col <span class="kw">in</span> <span class="bu">enumerate</span>([<span class="st">"n_words"</span>, <span class="st">"ttr"</span>]):</span>
-<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>    data <span class="op">=</span> [df.loc[df[<span class="st">"declaration"</span>] <span class="op">==</span> p, col].dropna() <span class="cf">for</span> p <span class="kw">in</span> [<span class="st">"pre"</span>, <span class="st">"post"</span>]]</span>
-<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a>    parts <span class="op">=</span> axes[row, <span class="dv">0</span>].violinplot(data, showmedians<span class="op">=</span><span class="va">True</span>)</span>
-<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> body, p <span class="kw">in</span> <span class="bu">zip</span>(parts[<span class="st">"bodies"</span>], [<span class="st">"pre"</span>, <span class="st">"post"</span>]):</span>
-<span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a>        body.set_facecolor(PERIOD_COLORS[p])<span class="op">;</span> body.set_alpha(<span class="fl">0.6</span>)</span>
-<span id="cb16-7"><a href="#cb16-7" aria-hidden="true" tabindex="-1"></a>    axes[row, <span class="dv">0</span>].set_xticks([<span class="dv">1</span>, <span class="dv">2</span>], [<span class="st">"pre"</span>, <span class="st">"post"</span>])</span>
-<span id="cb16-8"><a href="#cb16-8" aria-hidden="true" tabindex="-1"></a>    axes[row, <span class="dv">0</span>].<span class="bu">set</span>(title<span class="op">=</span><span class="ss">f"</span><span class="sc">{</span>labels[col]<span class="sc">}</span><span class="ss"> by period"</span>, ylabel<span class="op">=</span>labels[col])</span>
-<span id="cb16-9"><a href="#cb16-9" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb16-10"><a href="#cb16-10" aria-hidden="true" tabindex="-1"></a>    years <span class="op">=</span> <span class="bu">sorted</span>(df[<span class="st">"year"</span>].unique())</span>
-<span id="cb16-11"><a href="#cb16-11" aria-hidden="true" tabindex="-1"></a>    data <span class="op">=</span> [df.loc[df[<span class="st">"year"</span>] <span class="op">==</span> y, col].dropna() <span class="cf">for</span> y <span class="kw">in</span> years]</span>
-<span id="cb16-12"><a href="#cb16-12" aria-hidden="true" tabindex="-1"></a>    bp <span class="op">=</span> axes[row, <span class="dv">1</span>].boxplot(data, patch_artist<span class="op">=</span><span class="va">True</span>, showfliers<span class="op">=</span><span class="va">True</span>,</span>
-<span id="cb16-13"><a href="#cb16-13" aria-hidden="true" tabindex="-1"></a>                              flierprops<span class="op">=</span><span class="bu">dict</span>(markersize<span class="op">=</span><span class="dv">3</span>, alpha<span class="op">=</span><span class="fl">0.4</span>))</span>
-<span id="cb16-14"><a href="#cb16-14" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> patch, y <span class="kw">in</span> <span class="bu">zip</span>(bp[<span class="st">"boxes"</span>], years):</span>
-<span id="cb16-15"><a href="#cb16-15" aria-hidden="true" tabindex="-1"></a>        patch.set_facecolor(PERIOD_COLORS[<span class="st">"pre"</span> <span class="cf">if</span> y <span class="op">&lt;</span> <span class="dv">1776</span> <span class="cf">else</span> <span class="st">"post"</span>])<span class="op">;</span> patch.set_alpha(<span class="fl">0.6</span>)</span>
-<span id="cb16-16"><a href="#cb16-16" aria-hidden="true" tabindex="-1"></a>    axes[row, <span class="dv">1</span>].set_xticks(<span class="bu">range</span>(<span class="dv">1</span>, <span class="bu">len</span>(years) <span class="op">+</span> <span class="dv">1</span>), years)</span>
-<span id="cb16-17"><a href="#cb16-17" aria-hidden="true" tabindex="-1"></a>    axes[row, <span class="dv">1</span>].<span class="bu">set</span>(title<span class="op">=</span><span class="ss">f"</span><span class="sc">{</span>labels[col]<span class="sc">}</span><span class="ss"> by year"</span>, ylabel<span class="op">=</span>labels[col])</span>
-<span id="cb16-18"><a href="#cb16-18" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()<span class="op">;</span> plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<section id="crosstab-newspaper-year" class="level3">
+<h3 class="anchored" data-anchor-id="crosstab-newspaper-year">Crosstab: newspaper × year</h3>
+<p>This heatmap shows which newspapers contribute pages in which years. It shows directly how closely the “period” variable is tied to “which newspaper”.</p>
+<div id="2b096adf" class="cell" data-execution_count="11">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>ct <span class="op">=</span> pd.crosstab(df[<span class="st">"paper"</span>], df[<span class="st">"year"</span>])</span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>ct <span class="op">=</span> ct.loc[ct.<span class="bu">sum</span>(axis<span class="op">=</span><span class="dv">1</span>).sort_values(ascending<span class="op">=</span><span class="va">False</span>).index]</span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">13</span>, <span class="fl">0.32</span> <span class="op">*</span> <span class="bu">len</span>(ct) <span class="op">+</span> <span class="fl">1.5</span>))</span>
+<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a>im <span class="op">=</span> ax.imshow(np.log1p(ct.values), aspect<span class="op">=</span><span class="st">"auto"</span>, cmap<span class="op">=</span><span class="st">"Blues"</span>)</span>
+<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a>ax.set_xticks(<span class="bu">range</span>(ct.shape[<span class="dv">1</span>]), ct.columns)</span>
+<span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a>ax.set_yticks(<span class="bu">range</span>(ct.shape[<span class="dv">0</span>]), ct.index, fontsize<span class="op">=</span><span class="dv">9</span>)</span>
+<span id="cb16-7"><a href="#cb16-7" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(ct.shape[<span class="dv">0</span>]):</span>
+<span id="cb16-8"><a href="#cb16-8" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> j <span class="kw">in</span> <span class="bu">range</span>(ct.shape[<span class="dv">1</span>]):</span>
+<span id="cb16-9"><a href="#cb16-9" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> ct.iat[i, j]:</span>
+<span id="cb16-10"><a href="#cb16-10" aria-hidden="true" tabindex="-1"></a>            ax.text(j, i, ct.iat[i, j], ha<span class="op">=</span><span class="st">"center"</span>, va<span class="op">=</span><span class="st">"center"</span>, fontsize<span class="op">=</span><span class="dv">7</span>,</span>
+<span id="cb16-11"><a href="#cb16-11" aria-hidden="true" tabindex="-1"></a>                    color<span class="op">=</span><span class="st">"white"</span> <span class="cf">if</span> ct.iat[i, j] <span class="op">&gt;</span> ct.values.<span class="bu">max</span>() <span class="op">/</span> <span class="dv">3</span> <span class="cf">else</span> <span class="st">"black"</span>)</span>
+<span id="cb16-12"><a href="#cb16-12" aria-hidden="true" tabindex="-1"></a>ax.set_title(<span class="st">"Pages per newspaper and year (color = log scale)"</span>)</span>
+<span id="cb16-13"><a href="#cb16-13" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()</span>
+<span id="cb16-14"><a href="#cb16-14" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display">
 <div>
 <figure class="figure">
 <p><img src="main_files/figure-html/cell-12-output-1.png" class="img-fluid figure-img"></p>
-</figure>
-</div>
-</div>
-</div>
-<ul>
-<li><strong>Pre-Declaration pages carry more text:</strong> median 278 words, against 230 after. By year, page length rises through the early 1770s, peaks in <strong>1774–1775</strong>.</li>
-<li><strong>Lexical diversity is stable.</strong> The median type–token ratio is about 0.83 in both periods, and between about 0.80 and 0.88 in every year. The post-Declaration period has more low outliers, down to 0.17 in 1777</li>
-</ul>
-</section>
-<section id="crosstab-newspaper-year" class="level3">
-<h3 class="anchored" data-anchor-id="crosstab-newspaper-year">Crosstab: newspaper × year</h3>
-<p>This heatmap shows which newspapers contribute pages in which years. It shows directly how closely the “period” variable is tied to “which newspaper”.</p>
-<div id="2b096adf" class="cell" data-execution_count="13">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>ct <span class="op">=</span> pd.crosstab(df[<span class="st">"paper"</span>], df[<span class="st">"year"</span>])</span>
-<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>ct <span class="op">=</span> ct.loc[ct.<span class="bu">sum</span>(axis<span class="op">=</span><span class="dv">1</span>).sort_values(ascending<span class="op">=</span><span class="va">False</span>).index]</span>
-<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">13</span>, <span class="fl">0.32</span> <span class="op">*</span> <span class="bu">len</span>(ct) <span class="op">+</span> <span class="fl">1.5</span>))</span>
-<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a>im <span class="op">=</span> ax.imshow(np.log1p(ct.values), aspect<span class="op">=</span><span class="st">"auto"</span>, cmap<span class="op">=</span><span class="st">"Blues"</span>)</span>
-<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a>ax.set_xticks(<span class="bu">range</span>(ct.shape[<span class="dv">1</span>]), ct.columns)</span>
-<span id="cb17-6"><a href="#cb17-6" aria-hidden="true" tabindex="-1"></a>ax.set_yticks(<span class="bu">range</span>(ct.shape[<span class="dv">0</span>]), ct.index, fontsize<span class="op">=</span><span class="dv">9</span>)</span>
-<span id="cb17-7"><a href="#cb17-7" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(ct.shape[<span class="dv">0</span>]):</span>
-<span id="cb17-8"><a href="#cb17-8" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> j <span class="kw">in</span> <span class="bu">range</span>(ct.shape[<span class="dv">1</span>]):</span>
-<span id="cb17-9"><a href="#cb17-9" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> ct.iat[i, j]:</span>
-<span id="cb17-10"><a href="#cb17-10" aria-hidden="true" tabindex="-1"></a>            ax.text(j, i, ct.iat[i, j], ha<span class="op">=</span><span class="st">"center"</span>, va<span class="op">=</span><span class="st">"center"</span>, fontsize<span class="op">=</span><span class="dv">7</span>,</span>
-<span id="cb17-11"><a href="#cb17-11" aria-hidden="true" tabindex="-1"></a>                    color<span class="op">=</span><span class="st">"white"</span> <span class="cf">if</span> ct.iat[i, j] <span class="op">&gt;</span> ct.values.<span class="bu">max</span>() <span class="op">/</span> <span class="dv">3</span> <span class="cf">else</span> <span class="st">"black"</span>)</span>
-<span id="cb17-12"><a href="#cb17-12" aria-hidden="true" tabindex="-1"></a>ax.set_title(<span class="st">"Pages per newspaper and year (color = log scale)"</span>)</span>
-<span id="cb17-13"><a href="#cb17-13" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()<span class="op">;</span> plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-display">
-<div>
-<figure class="figure">
-<p><img src="main_files/figure-html/cell-13-output-1.png" class="img-fluid figure-img"></p>
 </figure>
 </div>
 </div>
@@ -812,31 +778,31 @@ Words used only once in the whole corpus: 4,121 (27% of the vocabulary)</code></
 <li><strong>z-score</strong> <span class="math inline">\((x - \bar{x}) / s\)</span> centers at 0 with standard deviation 1. It changes the scale but <strong>not</strong> the shape, so skewness is unchanged.</li>
 <li><strong>Min–max</strong> <span class="math inline">\((x - \min) / (\max - \min)\)</span> rescales to [0, 1]. It also leaves the shape unchanged and is sensitive to extreme values.</li>
 </ul>
-<div id="15140b43" class="cell" data-execution_count="14">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> df[<span class="st">"n_words"</span>].astype(<span class="bu">float</span>)</span>
-<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>transforms <span class="op">=</span> {</span>
-<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Raw"</span>: x,</span>
-<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a>    <span class="st">"log(1 + x)"</span>: np.log1p(x),</span>
-<span id="cb18-5"><a href="#cb18-5" aria-hidden="true" tabindex="-1"></a>    <span class="st">"z-score of log(1 + x)"</span>: (np.log1p(x) <span class="op">-</span> np.log1p(x).mean()) <span class="op">/</span> np.log1p(x).std(),</span>
-<span id="cb18-6"><a href="#cb18-6" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Min–max of raw"</span>: (x <span class="op">-</span> x.<span class="bu">min</span>()) <span class="op">/</span> (x.<span class="bu">max</span>() <span class="op">-</span> x.<span class="bu">min</span>()),</span>
-<span id="cb18-7"><a href="#cb18-7" aria-hidden="true" tabindex="-1"></a>}</span>
-<span id="cb18-8"><a href="#cb18-8" aria-hidden="true" tabindex="-1"></a>fig, axes <span class="op">=</span> plt.subplots(<span class="dv">1</span>, <span class="dv">4</span>, figsize<span class="op">=</span>(<span class="dv">18</span>, <span class="fl">3.8</span>))</span>
-<span id="cb18-9"><a href="#cb18-9" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> ax, (name, v) <span class="kw">in</span> <span class="bu">zip</span>(axes, transforms.items()):</span>
-<span id="cb18-10"><a href="#cb18-10" aria-hidden="true" tabindex="-1"></a>    ax.hist(v, bins<span class="op">=</span><span class="dv">40</span>, color<span class="op">=</span><span class="st">"#385177"</span>, alpha<span class="op">=</span><span class="fl">0.85</span>)</span>
-<span id="cb18-11"><a href="#cb18-11" aria-hidden="true" tabindex="-1"></a>    ax.<span class="bu">set</span>(title<span class="op">=</span><span class="ss">f"</span><span class="sc">{</span>name<span class="sc">}</span><span class="ch">\n</span><span class="ss">skew = </span><span class="sc">{</span>stats<span class="sc">.</span>skew(v)<span class="sc">:.2f}</span><span class="ss">, kurtosis = </span><span class="sc">{</span>stats<span class="sc">.</span>kurtosis(v)<span class="sc">:.2f}</span><span class="ss">"</span>,</span>
-<span id="cb18-12"><a href="#cb18-12" aria-hidden="true" tabindex="-1"></a>           xlabel<span class="op">=</span><span class="st">"Value"</span>, ylabel<span class="op">=</span><span class="st">"Pages"</span>)</span>
-<span id="cb18-13"><a href="#cb18-13" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()<span class="op">;</span> plt.show()</span>
-<span id="cb18-14"><a href="#cb18-14" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb18-15"><a href="#cb18-15" aria-hidden="true" tabindex="-1"></a>pd.DataFrame({name: {<span class="st">"skewness"</span>: stats.skew(v), <span class="st">"excess kurtosis"</span>: stats.kurtosis(v),</span>
-<span id="cb18-16"><a href="#cb18-16" aria-hidden="true" tabindex="-1"></a>                     <span class="st">"mean"</span>: v.mean(), <span class="st">"std"</span>: v.std()} <span class="cf">for</span> name, v <span class="kw">in</span> transforms.items()}).T</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="15140b43" class="cell" data-execution_count="12">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> df[<span class="st">"n_words"</span>].astype(<span class="bu">float</span>)</span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>transforms <span class="op">=</span> {</span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Raw"</span>: x,</span>
+<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a>    <span class="st">"log(1 + x)"</span>: np.log1p(x),</span>
+<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a>    <span class="st">"z-score of log(1 + x)"</span>: (np.log1p(x) <span class="op">-</span> np.log1p(x).mean()) <span class="op">/</span> np.log1p(x).std(),</span>
+<span id="cb17-6"><a href="#cb17-6" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Min–max of raw"</span>: (x <span class="op">-</span> x.<span class="bu">min</span>()) <span class="op">/</span> (x.<span class="bu">max</span>() <span class="op">-</span> x.<span class="bu">min</span>()),</span>
+<span id="cb17-7"><a href="#cb17-7" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb17-8"><a href="#cb17-8" aria-hidden="true" tabindex="-1"></a>fig, axes <span class="op">=</span> plt.subplots(<span class="dv">1</span>, <span class="dv">4</span>, figsize<span class="op">=</span>(<span class="dv">18</span>, <span class="fl">3.8</span>))</span>
+<span id="cb17-9"><a href="#cb17-9" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> ax, (name, v) <span class="kw">in</span> <span class="bu">zip</span>(axes, transforms.items()):</span>
+<span id="cb17-10"><a href="#cb17-10" aria-hidden="true" tabindex="-1"></a>    ax.hist(v, bins<span class="op">=</span><span class="dv">40</span>, color<span class="op">=</span><span class="st">"#385177"</span>, alpha<span class="op">=</span><span class="fl">0.85</span>)</span>
+<span id="cb17-11"><a href="#cb17-11" aria-hidden="true" tabindex="-1"></a>    ax.<span class="bu">set</span>(title<span class="op">=</span><span class="ss">f"</span><span class="sc">{</span>name<span class="sc">}</span><span class="ch">\n</span><span class="ss">skew = </span><span class="sc">{</span>stats<span class="sc">.</span>skew(v)<span class="sc">:.2f}</span><span class="ss">, kurtosis = </span><span class="sc">{</span>stats<span class="sc">.</span>kurtosis(v)<span class="sc">:.2f}</span><span class="ss">"</span>,</span>
+<span id="cb17-12"><a href="#cb17-12" aria-hidden="true" tabindex="-1"></a>           xlabel<span class="op">=</span><span class="st">"Value"</span>, ylabel<span class="op">=</span><span class="st">"Pages"</span>)</span>
+<span id="cb17-13"><a href="#cb17-13" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()<span class="op">;</span> plt.show()</span>
+<span id="cb17-14"><a href="#cb17-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-15"><a href="#cb17-15" aria-hidden="true" tabindex="-1"></a>pd.DataFrame({name: {<span class="st">"skewness"</span>: stats.skew(v), <span class="st">"excess kurtosis"</span>: stats.kurtosis(v),</span>
+<span id="cb17-16"><a href="#cb17-16" aria-hidden="true" tabindex="-1"></a>                     <span class="st">"mean"</span>: v.mean(), <span class="st">"std"</span>: v.std()} <span class="cf">for</span> name, v <span class="kw">in</span> transforms.items()}).T</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="main_files/figure-html/cell-14-output-1.png" class="img-fluid figure-img"></p>
+<p><img src="main_files/figure-html/cell-13-output-1.png" class="img-fluid figure-img"></p>
 </figure>
 </div>
 </div>
-<div class="cell-output cell-output-display" data-execution_count="14">
+<div class="cell-output cell-output-display" data-execution_count="12">
 <div>
 
 
@@ -885,19 +851,19 @@ Words used only once in the whole corpus: 4,121 (27% of the vocabulary)</code></
 </div>
 </div>
 </div>
-<div id="e75b640c" class="cell" data-execution_count="15">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>n_pre, n_post <span class="op">=</span> (df[<span class="st">"declaration"</span>] <span class="op">==</span> <span class="st">"pre"</span>).<span class="bu">sum</span>(), (df[<span class="st">"declaration"</span>] <span class="op">==</span> <span class="st">"post"</span>).<span class="bu">sum</span>()</span>
-<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>year_counts <span class="op">=</span> df[<span class="st">"year"</span>].value_counts().sort_index()</span>
-<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Pages: </span><span class="sc">{</span><span class="bu">len</span>(df)<span class="sc">:,}</span><span class="ss"> (</span><span class="sc">{</span>n_pre<span class="sc">:,}</span><span class="ss"> pre, </span><span class="sc">{</span>n_post<span class="sc">:,}</span><span class="ss"> post; ratio </span><span class="sc">{</span>n_post <span class="op">/</span> n_pre<span class="sc">:.2f}</span><span class="ss"> : 1)"</span>)</span>
-<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Pages per year: smallest </span><span class="sc">{</span>year_counts<span class="sc">.</span><span class="bu">min</span>()<span class="sc">}</span><span class="ss"> (</span><span class="sc">{</span>year_counts<span class="sc">.</span>idxmin()<span class="sc">}</span><span class="ss">), "</span></span>
-<span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a>      <span class="ss">f"largest </span><span class="sc">{</span>year_counts<span class="sc">.</span><span class="bu">max</span>()<span class="sc">}</span><span class="ss"> (</span><span class="sc">{</span>year_counts<span class="sc">.</span>idxmax()<span class="sc">}</span><span class="ss">)"</span>)</span>
-<span id="cb19-6"><a href="#cb19-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Newspapers: </span><span class="sc">{</span>df[<span class="st">'paper'</span>]<span class="sc">.</span>nunique()<span class="sc">}</span><span class="ss">, of which </span><span class="sc">{</span>only_pre<span class="sc">}</span><span class="ss"> only pre and </span><span class="sc">{</span>only_post<span class="sc">}</span><span class="ss"> only post"</span>)</span>
-<span id="cb19-7"><a href="#cb19-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Median words per page: </span><span class="sc">{</span>df[<span class="st">'n_words'</span>]<span class="sc">.</span>median()<span class="sc">:.0f}</span><span class="ss"> "</span></span>
-<span id="cb19-8"><a href="#cb19-8" aria-hidden="true" tabindex="-1"></a>      <span class="ss">f"(pre </span><span class="sc">{</span>df<span class="sc">.</span>loc[df[<span class="st">'declaration'</span>] <span class="op">==</span> <span class="st">'pre'</span>, <span class="st">'n_words'</span>]<span class="sc">.</span>median()<span class="sc">:.0f}</span><span class="ss">, "</span></span>
-<span id="cb19-9"><a href="#cb19-9" aria-hidden="true" tabindex="-1"></a>      <span class="ss">f"post </span><span class="sc">{</span>df<span class="sc">.</span>loc[df[<span class="st">'declaration'</span>] <span class="op">==</span> <span class="st">'post'</span>, <span class="st">'n_words'</span>]<span class="sc">.</span>median()<span class="sc">:.0f}</span><span class="ss">); "</span></span>
-<span id="cb19-10"><a href="#cb19-10" aria-hidden="true" tabindex="-1"></a>      <span class="ss">f"skewness </span><span class="sc">{</span>df[<span class="st">'n_words'</span>]<span class="sc">.</span>skew()<span class="sc">:.2f}</span><span class="ss"> raw vs </span><span class="sc">{</span>np<span class="sc">.</span>log1p(df[<span class="st">'n_words'</span>])<span class="sc">.</span>skew()<span class="sc">:.2f}</span><span class="ss"> after log"</span>)</span>
-<span id="cb19-11"><a href="#cb19-11" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Most distinctive post words: </span><span class="sc">{</span><span class="st">', '</span><span class="sc">.</span>join(z.nlargest(<span class="dv">8</span>).index)<span class="sc">}</span><span class="ss">"</span>)</span>
-<span id="cb19-12"><a href="#cb19-12" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Most distinctive pre words:  </span><span class="sc">{</span><span class="st">', '</span><span class="sc">.</span>join(z.nsmallest(<span class="dv">8</span>).index)<span class="sc">}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="e75b640c" class="cell" data-execution_count="13">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>n_pre, n_post <span class="op">=</span> (df[<span class="st">"declaration"</span>] <span class="op">==</span> <span class="st">"pre"</span>).<span class="bu">sum</span>(), (df[<span class="st">"declaration"</span>] <span class="op">==</span> <span class="st">"post"</span>).<span class="bu">sum</span>()</span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>year_counts <span class="op">=</span> df[<span class="st">"year"</span>].value_counts().sort_index()</span>
+<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Pages: </span><span class="sc">{</span><span class="bu">len</span>(df)<span class="sc">:,}</span><span class="ss"> (</span><span class="sc">{</span>n_pre<span class="sc">:,}</span><span class="ss"> pre, </span><span class="sc">{</span>n_post<span class="sc">:,}</span><span class="ss"> post; ratio </span><span class="sc">{</span>n_post <span class="op">/</span> n_pre<span class="sc">:.2f}</span><span class="ss"> : 1)"</span>)</span>
+<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Pages per year: smallest </span><span class="sc">{</span>year_counts<span class="sc">.</span><span class="bu">min</span>()<span class="sc">}</span><span class="ss"> (</span><span class="sc">{</span>year_counts<span class="sc">.</span>idxmin()<span class="sc">}</span><span class="ss">), "</span></span>
+<span id="cb18-5"><a href="#cb18-5" aria-hidden="true" tabindex="-1"></a>      <span class="ss">f"largest </span><span class="sc">{</span>year_counts<span class="sc">.</span><span class="bu">max</span>()<span class="sc">}</span><span class="ss"> (</span><span class="sc">{</span>year_counts<span class="sc">.</span>idxmax()<span class="sc">}</span><span class="ss">)"</span>)</span>
+<span id="cb18-6"><a href="#cb18-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Newspapers: </span><span class="sc">{</span>df[<span class="st">'paper'</span>]<span class="sc">.</span>nunique()<span class="sc">}</span><span class="ss">, of which </span><span class="sc">{</span>only_pre<span class="sc">}</span><span class="ss"> only pre and </span><span class="sc">{</span>only_post<span class="sc">}</span><span class="ss"> only post"</span>)</span>
+<span id="cb18-7"><a href="#cb18-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Median words per page: </span><span class="sc">{</span>df[<span class="st">'n_words'</span>]<span class="sc">.</span>median()<span class="sc">:.0f}</span><span class="ss"> "</span></span>
+<span id="cb18-8"><a href="#cb18-8" aria-hidden="true" tabindex="-1"></a>      <span class="ss">f"(pre </span><span class="sc">{</span>df<span class="sc">.</span>loc[df[<span class="st">'declaration'</span>] <span class="op">==</span> <span class="st">'pre'</span>, <span class="st">'n_words'</span>]<span class="sc">.</span>median()<span class="sc">:.0f}</span><span class="ss">, "</span></span>
+<span id="cb18-9"><a href="#cb18-9" aria-hidden="true" tabindex="-1"></a>      <span class="ss">f"post </span><span class="sc">{</span>df<span class="sc">.</span>loc[df[<span class="st">'declaration'</span>] <span class="op">==</span> <span class="st">'post'</span>, <span class="st">'n_words'</span>]<span class="sc">.</span>median()<span class="sc">:.0f}</span><span class="ss">); "</span></span>
+<span id="cb18-10"><a href="#cb18-10" aria-hidden="true" tabindex="-1"></a>      <span class="ss">f"skewness </span><span class="sc">{</span>df[<span class="st">'n_words'</span>]<span class="sc">.</span>skew()<span class="sc">:.2f}</span><span class="ss"> raw vs </span><span class="sc">{</span>np<span class="sc">.</span>log1p(df[<span class="st">'n_words'</span>])<span class="sc">.</span>skew()<span class="sc">:.2f}</span><span class="ss"> after log"</span>)</span>
+<span id="cb18-11"><a href="#cb18-11" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Most distinctive post words: </span><span class="sc">{</span><span class="st">', '</span><span class="sc">.</span>join(z.nlargest(<span class="dv">8</span>).index)<span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb18-12"><a href="#cb18-12" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Most distinctive pre words:  </span><span class="sc">{</span><span class="st">', '</span><span class="sc">.</span>join(z.nsmallest(<span class="dv">8</span>).index)<span class="sc">}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Pages: 1,830 (571 pre, 1,259 post; ratio 2.20 : 1)
 Pages per year: smallest 32 (1771), largest 322 (1779)

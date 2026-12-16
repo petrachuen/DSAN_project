@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>From Province to Nation – DSAN-5000: Project</title>
+<title>From Province to State. From Port to Fleet – DSAN-5000: Project</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -147,22 +147,16 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#reading-the-revolution-one-front-page-at-a-time" id="toc-reading-the-revolution-one-front-page-at-a-time" class="nav-link active" data-scroll-target="#reading-the-revolution-one-front-page-at-a-time">Reading the Revolution, one front page at a time</a>
-  <ul class="collapse">
-  <li><a href="#did-the-declaration-of-independence-change-what-americans-read-or-write" id="toc-did-the-declaration-of-independence-change-what-americans-read-or-write" class="nav-link" data-scroll-target="#did-the-declaration-of-independence-change-what-americans-read-or-write">Did the Declaration of Independence change what Americans read? or write?</a></li>
-  </ul></li>
-  <li><a href="#motivation" id="toc-motivation" class="nav-link" data-scroll-target="#motivation">Motivation</a></li>
+  <li><a href="#reading-the-past" id="toc-reading-the-past" class="nav-link active" data-scroll-target="#reading-the-past">Reading the Past</a></li>
   <li><a href="#what-we-found" id="toc-what-we-found" class="nav-link" data-scroll-target="#what-we-found">What we found</a></li>
-  <li><a href="#introduction-the-front-page-as-historical-evidence" id="toc-introduction-the-front-page-as-historical-evidence" class="nav-link" data-scroll-target="#introduction-the-front-page-as-historical-evidence">Introduction: The Front Page as Historical Evidence</a></li>
   <li><a href="#the-archive-what-survives-and-what-that-means" id="toc-the-archive-what-survives-and-what-that-means" class="nav-link" data-scroll-target="#the-archive-what-survives-and-what-that-means">The Archive: What Survives, and What That Means</a></li>
-  <li><a href="#what-data-science-digged-out-of-the-past" id="toc-what-data-science-digged-out-of-the-past" class="nav-link" data-scroll-target="#what-data-science-digged-out-of-the-past">What data science digged out of the past</a>
+  <li><a href="#what-data-science-dug-out-of-the-past" id="toc-what-data-science-dug-out-of-the-past" class="nav-link" data-scroll-target="#what-data-science-dug-out-of-the-past">What data science dug out of the past</a>
   <ul class="collapse">
-  <li><a href="#models-that-works" id="toc-models-that-works" class="nav-link" data-scroll-target="#models-that-works">Models that works</a></li>
   <li><a href="#language-of-colony-to-independence" id="toc-language-of-colony-to-independence" class="nav-link" data-scroll-target="#language-of-colony-to-independence">Language of Colony to Independence</a></li>
   <li><a href="#events-that-leave-ink-mark" id="toc-events-that-leave-ink-mark" class="nav-link" data-scroll-target="#events-that-leave-ink-mark">Events that leave ink mark</a></li>
   <li><a href="#history-might-not-repeat-itself-sometimes" id="toc-history-might-not-repeat-itself-sometimes" class="nav-link" data-scroll-target="#history-might-not-repeat-itself-sometimes">History might not repeat itself, sometimes</a></li>
   </ul></li>
-  <li><a href="#caveats-reading-the-evidence-critically" id="toc-caveats-reading-the-evidence-critically" class="nav-link" data-scroll-target="#caveats-reading-the-evidence-critically">Caveats: Reading the Evidence Critically</a></li>
+  <li><a href="#limitations" id="toc-limitations" class="nav-link" data-scroll-target="#limitations">Limitations</a></li>
   <li><a href="#future-directions" id="toc-future-directions" class="nav-link" data-scroll-target="#future-directions">Future Directions</a></li>
   <li><a href="#conclusion" id="toc-conclusion" class="nav-link" data-scroll-target="#conclusion">Conclusion</a></li>
   <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references">References</a></li>
@@ -174,8 +168,8 @@ ul.task-list li input[type="checkbox"] {
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">From Province to Nation</h1>
-<p class="subtitle lead">How time and events reshaped the front pages of American newspapers before and after the Declaration of Independence</p>
+<h1 class="title">From Province to State. From Port to Fleet</h1>
+<p class="subtitle lead">How Time and Events Influenced the Front Pages of American Newspaper During the American Revolution Era</p>
 </div>
 
 
@@ -192,26 +186,18 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<blockquote class="blockquote">
-<p><em>“In establishing American independence, the pen and the press had merit equal to that of the sword.”</em> — David Ramsay, <em>The History of the American Revolution</em> (1789)</p>
-</blockquote>
-<section id="reading-the-revolution-one-front-page-at-a-time" class="level2">
-<h2 class="anchored" data-anchor-id="reading-the-revolution-one-front-page-at-a-time">Reading the Revolution, one front page at a time</h2>
-<section id="did-the-declaration-of-independence-change-what-americans-read-or-write" class="level3">
-<h3 class="anchored" data-anchor-id="did-the-declaration-of-independence-change-what-americans-read-or-write">Did the Declaration of Independence change what Americans read? or write?</h3>
-<p>This project reads <strong>1,830 newspaper front pages printed between 1771 and 1781</strong>, digitized by the Library of Congress, and asks what a decade of historic events did to the language of the American press. Instead of reading a few famous issues closely, it uses data science to read <em>all</em> of them at once: counting, comparing and modeling the words that filled the front page in the five years before the Declaration of Independence and the five years after it.</p>
-</section>
-</section>
-<section id="motivation" class="level2">
-<h2 class="anchored" data-anchor-id="motivation">Motivation</h2>
-<p>Newspapers were the mass medium of the Revolutionary era. Printers reprinted each other’s reports, published political essays alongside shipping notices and advertisements, and decided what readers saw first. The front page is therefore a weekly record of what mattered to the public, and of how it was described.</p>
-<p>Historians have long studied the colonial press, but usually by close reading of selected articles. Digitized collections now make it possible to ask questions <em>across the whole record</em>:</p>
+<section id="reading-the-past" class="level2">
+<h2 class="anchored" data-anchor-id="reading-the-past">Reading the Past</h2>
+<p>Imagine what need to happened when historians had a manuscript in hand but with some struggles alongside. It was an incomplete work with only few pages survived, the written date was gone or never even existed. The process of cross comparison by experts across multiple time periods or multiple origin has to be done in order to recovered the importance of the artifacts. This cost time and resources.</p>
+<p>The first question, therefore, is whether we can perform the cross checking as a first screening process in archival work. To established a working pipeline for this kind of process, we are looking at the American Newspaper for this project.</p>
+<p>This project reads <strong>1,830 newspaper front pages printed between 1771 and 1781</strong>, digitized by the Library of Congress, and asks what a decade of historic events did to the language of the American press.</p>
 <ul>
-<li>Did the language of the press change suddenly with independence, or gradually over years?</li>
-<li>Can specific events (the Tea Party, the outbreak of war, the French alliance) be seen in word use?</li>
+<li>Did the language of the press change suddenly, or gradually over years?</li>
+<li>Can specific events left footprint on the newspaper?</li>
 <li>How much of what looks like change over time is really a difference between newspapers?</li>
+<li>Which words most clearly distinguish when comparing before and after the declaration of independence?</li>
 </ul>
-<p>Answering this questions is not only leading to us knowing more about the American Revolution but will provide us with the pathways to work with textual artifacts that did not survive as a whole, artifacts that are in fractures or incomplete. This pipeline can be an assistant in the future in recovering time of printing or producing to this artifacts.</p>
+<p>In the end, we are trying to answer the main questions: <strong>How Time and Events Influenced the Front Pages of American Newspaper During the American Revolution Era</strong></p>
 </section>
 <section id="what-we-found" class="level2">
 <h2 class="anchored" data-anchor-id="what-we-found">What we found</h2>
@@ -223,46 +209,19 @@ ul.task-list li input[type="checkbox"] {
 </ol>
 <hr>
 </section>
-<section id="introduction-the-front-page-as-historical-evidence" class="level1">
-<h1>Introduction: The Front Page as Historical Evidence</h1>
-<p>In the 1770s, the newspaper was the mass medium of colonial America. The <strong>front page</strong> was the printer’s most visible real estate. What appeared there reflected judgments about what readers most needed, or most wanted, to see.</p>
-<p>Historians have long studied this press through <strong>close reading</strong>: careful interpretation of individual essays, letters and pamphlets. These studies explain <em>what</em> texts meant. They are less suited to asking <em>how typical</em> a pattern was, or <em>when exactly</em> it changed across the ordinary, everyday run of the press.</p>
-<p>Apart from the studies of American history, working with text-based archival artifacts such as books, letters, or newspaper can be hard when encountering fractures or incomplete work that the date of production was nowhere to be found. The approach into this project can also become a pipeline to how we can utilized data science as an assisting tools for archival work in predictine the timeline of artifacts’ existance.</p>
-<p>This project takes the complementary approach of <strong>distant reading</strong> which measure patterns across every available front page at once aiming to answer the question of <strong>What effect did time and events have on the front pages of American newspapers before and after the Declaration of Independence?</strong></p>
-</section>
 <section id="the-archive-what-survives-and-what-that-means" class="level1">
 <h1>The Archive: What Survives, and What That Means</h1>
-<p>All pages come from <strong><em>Chronicling America</em></strong>, the Library of Congress’s collection of digitized historic newspapers, accessed through its public API. The project collected every available <strong>front page</strong> from two five-year windows:</p>
+<p>All pages of newspaper come from <strong><em>Chronicling America</em></strong>, a collection of digitized newspaper under the Library of Congress, accessed through its public API. The project collected every available <strong>front page</strong> from two five-year windows:</p>
 <ul>
-<li><strong>Before the Declaration:</strong> 1771–1775 (571 pages)</li>
-<li><strong>After the Declaration:</strong> 1777–1781 (1,259 pages)</li>
+<li><strong>Before the Declaration of Indenpendence:</strong> 1771–1775 (571 pages)</li>
+<li><strong>After the Declaration of Indenpendence:</strong> 1777–1781 (1,259 pages)</li>
 </ul>
-<p>The year <strong>1776 was deliberately excluded</strong>. Roughly half of that year’s pages were printed before 4 July and half after, so leaving the whole year out creates a clean one-year gap between the two periods. It avoids having to decide which side of the line a page from June or August belongs on.</p>
-<p>Each page arrives as machine-transcribed text, produced by optical character recognition (OCR) from scans of 250-year-old print. Cleaning reduced this to recognizable English words. It removed punctuation, numbers, misread fragments and very common words (“the”, “and”, “of”), leaving <strong>461,977 words</strong> drawn from a vocabulary of <strong>15,382 distinct words</strong>.</p>
+<p>The year <strong>1776 was excluded</strong>. Since newspaper untill the 19th century, from observation, can be quite delay. We want to avoid marking something that had happened before the declaration of independence as the aftermath.</p>
+<p>Each page arrives as machine-transcribed text, produced by optical character recognition (OCR). Cleaning reduced this to recognizable English words, removed punctuation, numbers, misread fragments and very common words (“the”, “and”, “of”), old English, and word that are consider meaning less when they are alone. This left us with <strong>461,977 words</strong> with <strong>15,382 distinct words</strong>.</p>
 <hr>
 </section>
-<section id="what-data-science-digged-out-of-the-past" class="level1">
-<h1>What data science digged out of the past</h1>
-<section id="models-that-works" class="level2">
-<h2 class="anchored" data-anchor-id="models-that-works">Models that works</h2>
-<p>The first test is direct: given only the words on a front page, can a model tell whether it was printed before or after the Declaration?</p>
-<p>Each page was converted into a numerical profile of its vocabulary (TF-IDF, which weights words by how distinctive they are), and three types of classifier were trained on 70% of the pages, tuned on 15% and tested on the remaining 15%, which they had never seen. (<a href="#fig-binary" class="quarto-xref">Figure&nbsp;1</a>).</p>
-<div id="cell-fig-binary" class="cell" data-execution_count="1">
-<div class="cell-output cell-output-display">
-<div id="fig-binary" class="quarto-float quarto-figure quarto-figure-center anchored">
-<figure class="quarto-float quarto-float-fig figure">
-<div aria-describedby="fig-binary-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="report_files/figure-html/fig-binary-output-1.png" width="759" height="257" class="figure-img">
-</div>
-<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-binary-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;1: Accuracy on unseen test pages, before vs.&nbsp;after the Declaration. The baseline always guesses the more common period.
-</figcaption>
-</figure>
-</div>
-</div>
-</div>
-<p>From this, we can see that <strong>Logistic regression</strong>, the simplest model, performs best: <strong>90.2% accuracy</strong>, an F1 score of 0.93 and a <strong>ROC-AUC of 0.974</strong>.</p>
-</section>
+<section id="what-data-science-dug-out-of-the-past" class="level1">
+<h1>What data science dug out of the past</h1>
 <section id="language-of-colony-to-independence" class="level2">
 <h2 class="anchored" data-anchor-id="language-of-colony-to-independence">Language of Colony to Independence</h2>
 <p>Of the 5,315 words used at least ten times, 533 differ significantly between the periods.</p>
@@ -363,32 +322,36 @@ Figure&nbsp;1: Accuracy on unseen test pages, before vs.&nbsp;after the Declarat
 </section>
 <section id="history-might-not-repeat-itself-sometimes" class="level2">
 <h2 class="anchored" data-anchor-id="history-might-not-repeat-itself-sometimes">History might not repeat itself, sometimes</h2>
-<p>The same approach was used to predict the <strong>month</strong> of publication. If front pages followed a strong seasonal rhythm (shipping seasons, legislative sessions, harvests), the month would be partly predictable.</p>
-<p><strong>It largely is not.</strong> The best model identifies the correct month for only <strong>23%</strong> of pages (a baseline manages 9.5%), with an average error of <strong>2.1 months</strong>, compared with about 3 months for random guessing. The most likely explanation is that advertisements were reprinted in consecutive weekly issues, so the model recognizes repeated notices from nearby weeks, not seasonal language. Another explaination could be that repeated content are not on the first page, as it was not the first thing readers wanted to know.</p>
+<p>We are also trying to predict the month from words, with the expectation that we could catch a pattern of seasonal words such as goods or crops. Therefore, the same approach was used to with month. Our question was whether or not seasonal time of the year influenced front pages.</p>
+<p><strong>It largely is not.</strong> The best model identifies the correct month for only <strong>23%</strong> of pages, with an average error of <strong>2.1 months</strong> (random guessing can have error of 3 months).</p>
+<p>There are several explanations for this</p>
+<ul>
+<li>For goods and services that are seasonal, even if they are putting up an advertisement, it is likely to not be on the front page but rather on an advertisement page or several pages later.</li>
+<li>The majority of newspaper that survived until today or considered ‘significant’ enough to preserved are newspaper that related to significant historical events or places such as Virginia Gazzette that published news alongside law, congressional matters, court decision, and updates on the war, printing from Williamsburg, Virginia which is the capital city of Colony Virginia prior to the declaration of independence. <a href="https://research.colonialwilliamsburg.org/DigitalLibrary/va-gazettes/">(Colonial Williamsburgs Digital Library)</a></li>
+</ul>
 <hr>
 </section>
 </section>
-<section id="caveats-reading-the-evidence-critically" class="level1">
-<h1>Caveats: Reading the Evidence Critically</h1>
-<p>The findings above are robust in direction, but four limitations qualify their interpretation.</p>
+<section id="limitations" class="level1">
+<h1>Limitations</h1>
+<p>The findings above are robust in direction, but some limitations qualify their interpretation.</p>
 <ol type="1">
-<li><strong>Newspaper identity is a confound.</strong> Because most titles appear in only one time period, a model could in part be learning to recognize <em>particular newspapers</em>, through their writing style, recurring notices or print quality, rather than <em>time</em>.</li>
+<li><strong>Newspaper identity is a confound.</strong> Most titles appear in only one time period, a model could leanred to recognize <em>particular newspapers</em>, through their writing style, recurring notices or how they placed sections rather than <em>time</em>.</li>
 <li><strong>Neighboring issues can leak between training and test data.</strong> Pages were split at random, so consecutive issues of the same paper, which often repeat advertisements, can appear in both sets which can lead to data leakage and overfitting</li>
-<li><strong>Front pages only.</strong> Inside pages, which carried much of the advertising and local news, may tell a different story.</li>
+<li><strong>Front pages only.</strong> Inside pages, which carried much of the advertising and local news, may tell a different story or help us discovered more.</li>
 </ol>
 </section>
 <section id="future-directions" class="level1">
 <h1>Future Directions</h1>
 <ul>
-<li><strong>Test on unseen newspapers.</strong> Train on some titles and evaluate on others, to measure how much of the signal is truly temporal.</li>
-<li><strong>Recover names and places.</strong> Named-entity recognition applied <em>before</em> dictionary filtering would bring back the people and places the current pipeline discards.</li>
+<li><strong>Recover names and places.</strong> Since we removed proper names, we might lost keys to better recognized historic events via names or places</li>
+<li><strong>Working on phrase</strong> One of the top words (most frequent) pre-declaration are <code>given</code> and <code>right</code>. They have a very similar frequency which could derived from the phrase <code>God given right</code>. Thus, we can improve this by looking at whether the neighboring word could perform better as a phrase.</li>
 <li><strong>Model the long “s”.</strong> Systematically correcting <code>f</code>/<code>s</code> confusions would reduce the most common class of OCR error in 18th-century print.</li>
 </ul>
 </section>
 <section id="conclusion" class="level1">
 <h1>Conclusion</h1>
-<p>Between 1771 and 1781, the front pages of American newspapers moved from the vocabulary of the province to the vocabulary of a nation at war. A simple model, reading nothing but word counts, can tell which side of independence a page came from nine times out of ten. It can place most pages within about a year of their printing. The words it relies on (<code>province</code>, <code>rebellion</code>, <code>treaty</code>, <code>depreciation</code>, <code>convoy</code>) trace the political and military chronology of the Revolution with notable fidelity.</p>
-<p>The Revolution was, as its participants insisted, a revolution in print as well as in arms. Read at scale, the surviving front pages show that the change in political identity historians describe in famous texts also reached the ordinary contents of the press. The surviving archive also reminds us that what we can measure is always shaped by what happened to survive.</p>
+<p>Between 1771 and 1781, the front pages of American newspapers moved from the vocabulary of the province to the vocabulary of a new country. A simple model, reading nothing but word counts, can already tell us whether the text are from before or after the declaration of independence. It can place most pages within about a year of their printing. The words it relies on (<code>province</code>, <code>rebellion</code>, <code>treaty</code>, <code>depreciation</code>, <code>convoy</code>) trace the political and military events during the American Revolution</p>
 </section>
 <section id="references" class="level1">
 <h1>References</h1>

@@ -1,42 +1,28 @@
 ---
-title: "From Province to Nation"
-subtitle: "How time and events reshaped the front pages of American newspapers before and after the Declaration of Independence"
+title: "From Province to State. From Port to Fleet"
+subtitle: "How Time and Events Influenced the Front Pages of American Newspaper During the American Revolution Era"
 format:
   html:
     toc: true
 ---
 
-## Reading the Revolution, one front page at a time
+# Reading the Revolution
 
-Before independence, the word that most clearly marked a colonial newspaper's front page was **province**. After the events that changed the United States forever, the word was **enemy**.
+Imagine what need to happened when historians had a manuscript in hand but with some struggles alongside. It was an incomplete work with only few pages survived, the written date was gone or never even existed. The process of cross comparison by experts across multiple time periods or multiple origin has to be done in order to recovered the importance of the artifacts. This cost time and resources.
 
-This project reads **1,830 newspaper front pages printed between 1771 and 1781**, digitized by the Library of Congress, and asks what a decade of historic events did to the language of the American press. Instead of reading a few famous issues closely, it uses data science to read *all* of them at once: counting, comparing and modeling the words that filled the front page in the five years before the Declaration of Independence and the five years after it.
+The first question, therefore, is whether we can perform the cross checking as a first screening process in archival work. To established a working pipeline for this kind of process, we are looking at the American Newspaper for this project.
 
-## Motivation
+This project reads **1,830 newspaper front pages printed between 1771 and 1781**, digitized by the Library of Congress, and asks what a decade of historic events did to the language of the American press.
 
-Newspapers were the mass medium of the Revolutionary era. Printers reprinted each other's reports, published political essays alongside shipping notices and advertisements, and decided what readers saw first. The front page is therefore a weekly record of what mattered to the public, and of how it was described.
-
-Historians have long studied the colonial press, but usually by close reading of selected articles. Digitized collections now make it possible to ask questions *across the whole record*:
-
-- Did the language of the press change suddenly with independence, or gradually over years?
-- Can specific events (the Tea Party, the outbreak of war, the French alliance) be seen in word use?
+- Did the language of the press change suddenly, or gradually over years?
+- Can specific events left footprint on the newspaper?
 - How much of what looks like change over time is really a difference between newspapers?
+- Which words most clearly distinguish when comparing before and after the declaration of independence?
 
-Answering this questions is not only leading to us knowing more about the American Revolution but will provide us with the pathways to work with textual artifacts that did not survive as a whole, artifacts that are in fractures or incomplete. This pipeline can be an assistant in the future in recovering time of printing or producing to this artifacts.
+## On the Data Science Side
 
-### Research questions
-
-1.  **Before and after:** Did the vocabulary of newspaper front pages change measurably before and after the declaration of independence?
-2.  **What changed:** Which words most clearly distinguish front pages printed before independence from those printed after it?
-3.  **Events in the text:** Do individual years carry the marks of specific events in the history?
-4.  **Time scale:** Does front-page content follow the *calendar*, with a seasonal or monthly pattern, as well as *history*? How precisely can the year or month of a page be predicted?
-5.  **Confounds and data quality:** How much of the apparent change over time reflects *which newspapers survive* from each year, or differences in OCR quality, rather than real change in language?
-
-## In Data Science Terms
-
-- Can a **binary classifier** on TF-IDF features separate pre- and post-Declaration pages better than a majority-class baseline? Which model (logistic regression, random forest, *k*-nearest neighbors) performs best, and why?
-- How accurate are **multi-class classifiers** for year and month? When they are wrong, how far off are they?
-- Do **PCA and t-SNE** reveal structure in the corpus, and do **K-Means, DBSCAN and hierarchical clustering** recover groups that match period, year or newspaper?
+- Can a **binary classifier** separate pre- and post-Declaration pages better than a majority-class baseline? Which model performs best?
+- How accurate are **multi-class classifiers**? When they are wrong, how far off are they?
 - How should noisy **OCR text** be cleaned to keep meaningful words while removing recognition errors?
 
 ## How the project works
@@ -62,29 +48,32 @@ flowchart LR
 
 | Date | Event | Period in this project |
 |------------------------|------------------------|------------------------|
-| Dec 1773 | Boston Tea Party | Pre |
-| 1774 | Coercive Acts, including the Boston Port Bill; First Continental Congress | Pre |
-| Apr 1775 | Battles of Lexington and Concord; war begins | Pre |
-| Aug 1775 | The Crown proclaims the colonies in rebellion | Pre |
+| 1773 | Boston Tea Party | Pre |
+| 1774 | Boston Port Bill, First Continental Congress | Pre |
+| 1775 | Battles of Lexington and Concord | Pre |
+| 1775 | The Crown proclaims the colonies in rebellion | Pre |
 | **4 Jul 1776** | **Declaration of Independence** | *Excluded (boundary year)* |
-| Feb 1778 | Treaty of alliance with France | Post |
+| 1778 | Treaty of alliance with France | Post |
 | 1779 | Collapse in value of the Continental currency | Post |
-| Oct 1781 | British surrender at Yorktown | Post |
+| 1781 | British surrender at Yorktown | Post |
+
+From [Britannica](https://www.britannica.com/event/Timeline-of-the-American-Revolution)
+
+------------------------------------------------------------------------
 
 ## A sneak peak to some findings
 
 - **Independence left a clear mark on the front page.** Using only its words, a logistic regression model identifies whether a page was printed before or after the Declaration about **90% of the time** (ROC-AUC 0.97).
 - **From colonial government to war.** The most distinctive words before independence are `province`, `colony`, `charter` and `committee`. After it they are `enemy`, `army`, `fleet` and `war`, along with the wartime economy: `money`, `depreciation`, `debt`.
-- **Years carry their events.** `tea`, `port` and `bill` mark 1774; `rebellion` marks 1775; `treaty` marks 1778; and `depreciation` marks 1779. A model predicts the year of a page to within about one year on average.
-- **History, not seasons.** The month of a page is only weakly predictable, and mostly through advertisements reprinted in consecutive issues rather than seasonal topics.
+- **Years carry their events.** `tea`, `port` and `bill` in 1774. `rebellion` in 1775. `treaty` in 1778. and `depreciation` marks 1779.
+- **History, not seasons.** The month of a page is only weakly predictable, and mostly because of the advertisements being reprinted in consecutive issues rather than seasonal topics.
 - **Newspapers matter.** Without labels, pages group mostly by newspaper and type of content. Separating real change over time from differences between newspapers is one of the project's central challenges.
 
 ## Who this is for
 
 - **Data scientists** interested in applying NLP and machine learning to noisy historical text.
 - **Historians and digital humanities researchers** curious about what large-scale text analysis can, and cannot, reveal about the Revolutionary press.
-- **Archivists and librarians** working with digitized newspaper collections and OCR data.
-- **Curious readers** who want to see the American Revolution through the words of its newspapers.
+- **Archivists and librarians** working with digitized newspaper collections, text-based artifacts, and OCR data.
 
 ## Related work
 

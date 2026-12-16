@@ -288,7 +288,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="why-a-dictionary-filter" class="level3">
 <h3 class="anchored" data-anchor-id="why-a-dictionary-filter">Why a dictionary filter?</h3>
 <p>OCR errors in this corpus are mostly <strong>non-words</strong>: <code>tbe</code> for <em>the</em>, <code>bim</code> for <em>him</em>, broken fragments like <code>ment</code>. Checking each token against an English dictionary is a simple way to remove most of them at once.</p>
-<p>However, the trade-off is that it also removes legitimate words the dictionary doesn’t contain proper names (<em>Boston</em>, <em>Washington</em>), most place names, and 18th-century spellings (<em>publick</em>, <em>shew</em>). It cannot catch OCR errors that happen to be real words either. The commonest is the long “s” (ſ) read as “f”, which turns <em>same</em> into <code>fame</code> and <em>sold</em> into <code>fold</code>. Those stay in the data. Though as we are not trying to work with place name or person’s name, the removal of proper names doesn’t affect the research question.</p>
+<p>However, the trade-off is that it also removes legitimate words the dictionary doesn’t contain proper names (<em>Boston</em>, <em>Washington</em>), most place names, and 18th-century spellings (<em>publick</em>, <em>shew</em>). It cannot catch OCR errors that happen to be real words either. The most common is the long “s” read as “f”, which turns <em>same</em> into <code>fame</code> or <em>sold</em> into <code>fold</code>. Though as we are not trying to work with place name or person’s name, the removal of proper names doesn’t affect the research question.</p>
 </section>
 </section>
 <section id="code" class="level1">

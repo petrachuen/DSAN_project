@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>From Province to Nation – DSAN-5000: Project</title>
+<title>From Province to State. From Port to Fleet – DSAN-5000: Project</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -150,18 +150,16 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#reading-the-revolution-one-front-page-at-a-time" id="toc-reading-the-revolution-one-front-page-at-a-time" class="nav-link active" data-scroll-target="#reading-the-revolution-one-front-page-at-a-time">Reading the Revolution, one front page at a time</a></li>
-  <li><a href="#motivation" id="toc-motivation" class="nav-link" data-scroll-target="#motivation">Motivation</a>
+  <li><a href="#reading-the-revolution" id="toc-reading-the-revolution" class="nav-link active" data-scroll-target="#reading-the-revolution">Reading the Revolution</a>
   <ul class="collapse">
-  <li><a href="#research-questions" id="toc-research-questions" class="nav-link" data-scroll-target="#research-questions">Research questions</a></li>
-  </ul></li>
-  <li><a href="#in-data-science-terms" id="toc-in-data-science-terms" class="nav-link" data-scroll-target="#in-data-science-terms">In Data Science Terms</a></li>
+  <li><a href="#on-the-data-science-side" id="toc-on-the-data-science-side" class="nav-link" data-scroll-target="#on-the-data-science-side">On the Data Science Side</a></li>
   <li><a href="#how-the-project-works" id="toc-how-the-project-works" class="nav-link" data-scroll-target="#how-the-project-works">How the project works</a></li>
   <li><a href="#historical-context" id="toc-historical-context" class="nav-link" data-scroll-target="#historical-context">Historical context</a></li>
   <li><a href="#a-sneak-peak-to-some-findings" id="toc-a-sneak-peak-to-some-findings" class="nav-link" data-scroll-target="#a-sneak-peak-to-some-findings">A sneak peak to some findings</a></li>
   <li><a href="#who-this-is-for" id="toc-who-this-is-for" class="nav-link" data-scroll-target="#who-this-is-for">Who this is for</a></li>
   <li><a href="#related-work" id="toc-related-work" class="nav-link" data-scroll-target="#related-work">Related work</a></li>
   <li><a href="#explore-the-project" id="toc-explore-the-project" class="nav-link" data-scroll-target="#explore-the-project">Explore the project</a></li>
+  </ul></li>
   </ul>
 </nav>
     </div>
@@ -170,8 +168,8 @@ ul.task-list li input[type="checkbox"] {
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">From Province to Nation</h1>
-<p class="subtitle lead">How time and events reshaped the front pages of American newspapers before and after the Declaration of Independence</p>
+<h1 class="title">From Province to State. From Port to Fleet</h1>
+<p class="subtitle lead">How Time and Events Influenced the Front Pages of American Newspaper During the American Revolution Era</p>
 </div>
 
 
@@ -188,38 +186,22 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<section id="reading-the-revolution-one-front-page-at-a-time" class="level2">
-<h2 class="anchored" data-anchor-id="reading-the-revolution-one-front-page-at-a-time">Reading the Revolution, one front page at a time</h2>
-<p>Before independence, the word that most clearly marked a colonial newspaper’s front page was <strong>province</strong>. After the events that changed the United States forever, the word was <strong>enemy</strong>.</p>
-<p>This project reads <strong>1,830 newspaper front pages printed between 1771 and 1781</strong>, digitized by the Library of Congress, and asks what a decade of historic events did to the language of the American press. Instead of reading a few famous issues closely, it uses data science to read <em>all</em> of them at once: counting, comparing and modeling the words that filled the front page in the five years before the Declaration of Independence and the five years after it.</p>
-</section>
-<section id="motivation" class="level2">
-<h2 class="anchored" data-anchor-id="motivation">Motivation</h2>
-<p>Newspapers were the mass medium of the Revolutionary era. Printers reprinted each other’s reports, published political essays alongside shipping notices and advertisements, and decided what readers saw first. The front page is therefore a weekly record of what mattered to the public, and of how it was described.</p>
-<p>Historians have long studied the colonial press, but usually by close reading of selected articles. Digitized collections now make it possible to ask questions <em>across the whole record</em>:</p>
+<section id="reading-the-revolution" class="level1">
+<h1>Reading the Revolution</h1>
+<p>Imagine what need to happened when historians had a manuscript in hand but with some struggles alongside. It was an incomplete work with only few pages survived, the written date was gone or never even existed. The process of cross comparison by experts across multiple time periods or multiple origin has to be done in order to recovered the importance of the artifacts. This cost time and resources.</p>
+<p>The first question, therefore, is whether we can perform the cross checking as a first screening process in archival work. To established a working pipeline for this kind of process, we are looking at the American Newspaper for this project.</p>
+<p>This project reads <strong>1,830 newspaper front pages printed between 1771 and 1781</strong>, digitized by the Library of Congress, and asks what a decade of historic events did to the language of the American press.</p>
 <ul>
-<li>Did the language of the press change suddenly with independence, or gradually over years?</li>
-<li>Can specific events (the Tea Party, the outbreak of war, the French alliance) be seen in word use?</li>
+<li>Did the language of the press change suddenly, or gradually over years?</li>
+<li>Can specific events left footprint on the newspaper?</li>
 <li>How much of what looks like change over time is really a difference between newspapers?</li>
+<li>Which words most clearly distinguish when comparing before and after the declaration of independence?</li>
 </ul>
-<p>Answering this questions is not only leading to us knowing more about the American Revolution but will provide us with the pathways to work with textual artifacts that did not survive as a whole, artifacts that are in fractures or incomplete. This pipeline can be an assistant in the future in recovering time of printing or producing to this artifacts.</p>
-<section id="research-questions" class="level3">
-<h3 class="anchored" data-anchor-id="research-questions">Research questions</h3>
-<ol type="1">
-<li><strong>Before and after:</strong> Did the vocabulary of newspaper front pages change measurably before and after the declaration of independence?</li>
-<li><strong>What changed:</strong> Which words most clearly distinguish front pages printed before independence from those printed after it?</li>
-<li><strong>Events in the text:</strong> Do individual years carry the marks of specific events in the history?</li>
-<li><strong>Time scale:</strong> Does front-page content follow the <em>calendar</em>, with a seasonal or monthly pattern, as well as <em>history</em>? How precisely can the year or month of a page be predicted?</li>
-<li><strong>Confounds and data quality:</strong> How much of the apparent change over time reflects <em>which newspapers survive</em> from each year, or differences in OCR quality, rather than real change in language?</li>
-</ol>
-</section>
-</section>
-<section id="in-data-science-terms" class="level2">
-<h2 class="anchored" data-anchor-id="in-data-science-terms">In Data Science Terms</h2>
+<section id="on-the-data-science-side" class="level2">
+<h2 class="anchored" data-anchor-id="on-the-data-science-side">On the Data Science Side</h2>
 <ul>
-<li>Can a <strong>binary classifier</strong> on TF-IDF features separate pre- and post-Declaration pages better than a majority-class baseline? Which model (logistic regression, random forest, <em>k</em>-nearest neighbors) performs best, and why?</li>
-<li>How accurate are <strong>multi-class classifiers</strong> for year and month? When they are wrong, how far off are they?</li>
-<li>Do <strong>PCA and t-SNE</strong> reveal structure in the corpus, and do <strong>K-Means, DBSCAN and hierarchical clustering</strong> recover groups that match period, year or newspaper?</li>
+<li>Can a <strong>binary classifier</strong> separate pre- and post-Declaration pages better than a majority-class baseline? Which model performs best?</li>
+<li>How accurate are <strong>multi-class classifiers</strong>? When they are wrong, how far off are they?</li>
 <li>How should noisy <strong>OCR text</strong> be cleaned to keep meaningful words while removing recognition errors?</li>
 </ul>
 </section>
@@ -291,22 +273,22 @@ ul.task-list li input[type="checkbox"] {
 </thead>
 <tbody>
 <tr class="odd">
-<td>Dec 1773</td>
+<td>1773</td>
 <td>Boston Tea Party</td>
 <td>Pre</td>
 </tr>
 <tr class="even">
 <td>1774</td>
-<td>Coercive Acts, including the Boston Port Bill; First Continental Congress</td>
+<td>Boston Port Bill, First Continental Congress</td>
 <td>Pre</td>
 </tr>
 <tr class="odd">
-<td>Apr 1775</td>
-<td>Battles of Lexington and Concord; war begins</td>
+<td>1775</td>
+<td>Battles of Lexington and Concord</td>
 <td>Pre</td>
 </tr>
 <tr class="even">
-<td>Aug 1775</td>
+<td>1775</td>
 <td>The Crown proclaims the colonies in rebellion</td>
 <td>Pre</td>
 </tr>
@@ -316,7 +298,7 @@ ul.task-list li input[type="checkbox"] {
 <td><em>Excluded (boundary year)</em></td>
 </tr>
 <tr class="even">
-<td>Feb 1778</td>
+<td>1778</td>
 <td>Treaty of alliance with France</td>
 <td>Post</td>
 </tr>
@@ -326,20 +308,22 @@ ul.task-list li input[type="checkbox"] {
 <td>Post</td>
 </tr>
 <tr class="even">
-<td>Oct 1781</td>
+<td>1781</td>
 <td>British surrender at Yorktown</td>
 <td>Post</td>
 </tr>
 </tbody>
 </table>
+<p>From <a href="https://www.britannica.com/event/Timeline-of-the-American-Revolution">Britannica</a></p>
+<hr>
 </section>
 <section id="a-sneak-peak-to-some-findings" class="level2">
 <h2 class="anchored" data-anchor-id="a-sneak-peak-to-some-findings">A sneak peak to some findings</h2>
 <ul>
 <li><strong>Independence left a clear mark on the front page.</strong> Using only its words, a logistic regression model identifies whether a page was printed before or after the Declaration about <strong>90% of the time</strong> (ROC-AUC 0.97).</li>
 <li><strong>From colonial government to war.</strong> The most distinctive words before independence are <code>province</code>, <code>colony</code>, <code>charter</code> and <code>committee</code>. After it they are <code>enemy</code>, <code>army</code>, <code>fleet</code> and <code>war</code>, along with the wartime economy: <code>money</code>, <code>depreciation</code>, <code>debt</code>.</li>
-<li><strong>Years carry their events.</strong> <code>tea</code>, <code>port</code> and <code>bill</code> mark 1774; <code>rebellion</code> marks 1775; <code>treaty</code> marks 1778; and <code>depreciation</code> marks 1779. A model predicts the year of a page to within about one year on average.</li>
-<li><strong>History, not seasons.</strong> The month of a page is only weakly predictable, and mostly through advertisements reprinted in consecutive issues rather than seasonal topics.</li>
+<li><strong>Years carry their events.</strong> <code>tea</code>, <code>port</code> and <code>bill</code> in 1774. <code>rebellion</code> in 1775. <code>treaty</code> in 1778. and <code>depreciation</code> marks 1779.</li>
+<li><strong>History, not seasons.</strong> The month of a page is only weakly predictable, and mostly because of the advertisements being reprinted in consecutive issues rather than seasonal topics.</li>
 <li><strong>Newspapers matter.</strong> Without labels, pages group mostly by newspaper and type of content. Separating real change over time from differences between newspapers is one of the project’s central challenges.</li>
 </ul>
 </section>
@@ -348,8 +332,7 @@ ul.task-list li input[type="checkbox"] {
 <ul>
 <li><strong>Data scientists</strong> interested in applying NLP and machine learning to noisy historical text.</li>
 <li><strong>Historians and digital humanities researchers</strong> curious about what large-scale text analysis can, and cannot, reveal about the Revolutionary press.</li>
-<li><strong>Archivists and librarians</strong> working with digitized newspaper collections and OCR data.</li>
-<li><strong>Curious readers</strong> who want to see the American Revolution through the words of its newspapers.</li>
+<li><strong>Archivists and librarians</strong> working with digitized newspaper collections, text-based artifacts, and OCR data.</li>
 </ul>
 </section>
 <section id="related-work" class="level2">
@@ -369,6 +352,7 @@ ul.task-list li input[type="checkbox"] {
 </ul>
 
 
+</section>
 </section>
 
 </main> <!-- /main -->

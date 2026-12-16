@@ -16,7 +16,7 @@ for i in $(find _site -type f); do chmod 644 $i; done
 for i in $(find _site -type d); do chmod 755 $i; done
 
 # GITHUB SYNC
-printf 'Would you like to push to GITHUB? (y/n)? '
+""printf 'Would you like to push to GITHUB? (y/n)? '
 read answer
 if [ "$answer" != "${answer#[Yy]}" ] ;then 
 
@@ -33,7 +33,7 @@ if [ "$answer" != "${answer#[Yy]}" ] ;then
     git commit -m "$message"; 
 
     # PUSH NON-MAIN BRANCH
-    #git push  -u origin w05-draft
+    git push  -u origin w05-draft
 
     # PUSH MAIN BRANCH
     git push
