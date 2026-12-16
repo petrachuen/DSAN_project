@@ -2,13 +2,16 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.6.40">
+<meta name="generator" content="quarto-1.9.38">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
 <title>Supervised Learning – DSAN-5000: Project</title>
 <style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
 div.columns{display: flex; gap: min(4vw, 1.5em);}
@@ -20,10 +23,45 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
 </style>
 
 
-<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jquery@3.5.1/dist/jquery.min.js" integrity="sha384-ZvpUoO/+PpLXR1lu4jmpXWu80pZlYUAfxl5NsBMWOEPSjUn/6Z/hRTt8+pR6L4N2" crossorigin="anonymous"></script><script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
 <script src="../../site_libs/quarto-nav/headroom.min.js"></script>
 <script src="../../site_libs/clipboard/clipboard.min.js"></script>
 <script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
@@ -31,15 +69,16 @@ ul.task-list li input[type="checkbox"] {
 <script src="../../site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="../../">
 <link href="../../assets/gu-logo.png" rel="icon" type="image/png">
-<script src="../../site_libs/quarto-html/quarto.js"></script>
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="../../site_libs/quarto-html/popper.min.js"></script>
 <script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-549806ee2085284f45b00abea8c6df48.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-6bd9cfa162949bde0a231f530c97869d.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-158031087360bce0ff56dc785ce39e06.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -67,11 +106,43 @@ ul.task-list li input[type="checkbox"] {
     "search-label": "Search"
   }
 }</script>
+<script src="https://cdn.jsdelivr.net/npm/requirejs@2.3.6/require.min.js" integrity="sha384-c9c+LnTbwQ3aujuU7ULEPVvgLs+Fn6fJUvIGTsuu1ZcCf11fiEubah0ttpca4ntM sha384-6V1/AdqZRWk1KAlWbKBlGhN7VG4iE/yAZcO6NZPMF8od0vukrvr0tg4qY6NSrItx" crossorigin="anonymous"></script>
 
+<script type="application/javascript">define('jquery', [],function() {return window.jQuery;})</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
 
 </head>
 
-<body class="nav-fixed">
+<body class="nav-fixed quarto-light">
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
@@ -93,10 +164,6 @@ ul.task-list li input[type="checkbox"] {
 <span class="menu-text">Home</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="../../instructions/overview.html"> 
-<span class="menu-text">Instructions</span></a>
-  </li>  
-  <li class="nav-item">
     <a class="nav-link" href="../../report/report.html"> 
 <span class="menu-text">Report</span></a>
   </li>  
@@ -116,10 +183,6 @@ ul.task-list li input[type="checkbox"] {
         <li>
     <a class="dropdown-item" href="../../technical-details/eda/main.html">
  <span class="dropdown-text">Exploratory Data Analysis</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../../technical-details/unsupervised-learning/main.html">
- <span class="dropdown-text">Unsupervised Learning</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../../technical-details/supervised-learning/main.html">
@@ -151,18 +214,49 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#instructions" id="toc-instructions" class="nav-link active" data-scroll-target="#instructions">Instructions</a>
+  <li><a href="#methods" id="toc-methods" class="nav-link active" data-scroll-target="#methods">Methods</a>
   <ul class="collapse">
-  <li><a href="#suggested-page-structure" id="toc-suggested-page-structure" class="nav-link" data-scroll-target="#suggested-page-structure">Suggested page structure</a></li>
-  <li><a href="#what-to-address" id="toc-what-to-address" class="nav-link" data-scroll-target="#what-to-address">What to address</a></li>
-  <li><a href="#data-preprocessing" id="toc-data-preprocessing" class="nav-link" data-scroll-target="#data-preprocessing">Data Preprocessing</a></li>
-  <li><a href="#model-selection" id="toc-model-selection" class="nav-link" data-scroll-target="#model-selection">Model Selection</a></li>
-  <li><a href="#training-and-testing-strategy" id="toc-training-and-testing-strategy" class="nav-link" data-scroll-target="#training-and-testing-strategy">Training and Testing Strategy</a></li>
-  <li><a href="#model-evaluation-metrics" id="toc-model-evaluation-metrics" class="nav-link" data-scroll-target="#model-evaluation-metrics">Model Evaluation Metrics</a></li>
-  <li><a href="#results" id="toc-results" class="nav-link" data-scroll-target="#results">Results</a></li>
-  <li><a href="#discussion" id="toc-discussion" class="nav-link" data-scroll-target="#discussion">Discussion</a></li>
+  <li><a href="#data-preprocessing" id="toc-data-preprocessing" class="nav-link" data-scroll-target="#data-preprocessing">Data preprocessing</a>
+  <ul class="collapse">
+  <li><a href="#normalization" id="toc-normalization" class="nav-link" data-scroll-target="#normalization">Normalization</a></li>
+  <li><a href="#encoding-categorical-variables" id="toc-encoding-categorical-variables" class="nav-link" data-scroll-target="#encoding-categorical-variables">Encoding categorical variables</a></li>
   </ul></li>
-  <li><a href="#code" id="toc-code" class="nav-link" data-scroll-target="#code">Code</a></li>
+  <li><a href="#model-selection" id="toc-model-selection" class="nav-link" data-scroll-target="#model-selection">Model selection</a></li>
+  <li><a href="#training-and-testing-strategy" id="toc-training-and-testing-strategy" class="nav-link" data-scroll-target="#training-and-testing-strategy">Training and testing strategy</a></li>
+  <li><a href="#evaluation-metrics" id="toc-evaluation-metrics" class="nav-link" data-scroll-target="#evaluation-metrics">Evaluation metrics</a></li>
+  </ul></li>
+  <li><a href="#code" id="toc-code" class="nav-link" data-scroll-target="#code">Code</a>
+  <ul class="collapse">
+  <li><a href="#data" id="toc-data" class="nav-link" data-scroll-target="#data">Data</a></li>
+  <li><a href="#split-dataset" id="toc-split-dataset" class="nav-link" data-scroll-target="#split-dataset">Split dataset</a></li>
+  <li><a href="#encoding-the-targets" id="toc-encoding-the-targets" class="nav-link" data-scroll-target="#encoding-the-targets">Encoding the targets</a></li>
+  <li><a href="#modeling-pipeline-and-tuning" id="toc-modeling-pipeline-and-tuning" class="nav-link" data-scroll-target="#modeling-pipeline-and-tuning">Modeling pipeline and tuning</a></li>
+  </ul></li>
+  <li><a href="#binary-classification-before-vs.-after-the-declaration" id="toc-binary-classification-before-vs.-after-the-declaration" class="nav-link" data-scroll-target="#binary-classification-before-vs.-after-the-declaration">Binary Classification: Before vs.&nbsp;After the Declaration</a>
+  <ul class="collapse">
+  <li><a href="#which-words-separate-the-two-periods" id="toc-which-words-separate-the-two-periods" class="nav-link" data-scroll-target="#which-words-separate-the-two-periods">Which words separate the two periods?</a></li>
+  </ul></li>
+  <li><a href="#multi-class-classification" id="toc-multi-class-classification" class="nav-link" data-scroll-target="#multi-class-classification">Multi-class Classification</a>
+  <ul class="collapse">
+  <li><a href="#shared-evaluation-functions" id="toc-shared-evaluation-functions" class="nav-link" data-scroll-target="#shared-evaluation-functions">Shared evaluation functions</a></li>
+  <li><a href="#month-of-publication" id="toc-month-of-publication" class="nav-link" data-scroll-target="#month-of-publication">Month of Publication</a>
+  <ul class="collapse">
+  <li><a href="#tuning" id="toc-tuning" class="nav-link" data-scroll-target="#tuning">Tuning</a></li>
+  <li><a href="#results-on-the-test-set" id="toc-results-on-the-test-set" class="nav-link" data-scroll-target="#results-on-the-test-set">Results on the test set</a></li>
+  </ul></li>
+  <li><a href="#year-of-publication" id="toc-year-of-publication" class="nav-link" data-scroll-target="#year-of-publication">Year of Publication</a>
+  <ul class="collapse">
+  <li><a href="#tuning-1" id="toc-tuning-1" class="nav-link" data-scroll-target="#tuning-1">Tuning</a></li>
+  <li><a href="#results-on-the-test-set-1" id="toc-results-on-the-test-set-1" class="nav-link" data-scroll-target="#results-on-the-test-set-1">Results on the test set</a></li>
+  </ul></li>
+  </ul></li>
+  <li><a href="#results-summary" id="toc-results-summary" class="nav-link" data-scroll-target="#results-summary">Results Summary</a></li>
+  <li><a href="#discussion" id="toc-discussion" class="nav-link" data-scroll-target="#discussion">Discussion</a>
+  <ul class="collapse">
+  <li><a href="#result-interpretation" id="toc-result-interpretation" class="nav-link" data-scroll-target="#result-interpretation">Result interpretation</a></li>
+  <li><a href="#best-models" id="toc-best-models" class="nav-link" data-scroll-target="#best-models">Best Models</a></li>
+  <li><a href="#limitations" id="toc-limitations" class="nav-link" data-scroll-target="#limitations">Limitations</a></li>
+  </ul></li>
   </ul>
 </nav>
     </div>
@@ -188,316 +282,1665 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<!-- After digesting the instructions, you can delete this cell, these are assignment instructions and do not need to be included in your final submission.  -->
-<section id="instructions" class="level1">
-<h1>Instructions</h1>
-<p><code>Note</code>: You should remove these instruction once you have read and understood them. They should not be included in your final submission.</p>
-<p><code>Remember:</code> Exactly what do you put on this page will be specific you your project and data. Some things might “make more sense” on one page rather than another, depending on your workflow. Organize your project in a logical way that makes the most sense to you.</p>
-<section id="suggested-page-structure" class="level2">
-<h2 class="anchored" data-anchor-id="suggested-page-structure">Suggested page structure</h2>
-<p>Here’s one suggested structure for organizing your technical pages. You can adjust this as needed:</p>
-<p><code>Audience</code>:Remember that these are written for a technical audience. Assume they have completed the DSAN program, but would appreciate refreshers of the important concepts.</p>
-<ul>
-<li><strong>Introduction and Motivation:</strong> Briefly outline your plan. What are you doing on this page, and why? Provide context and explain the goals of your analysis.</li>
-<li><strong>Overview of Methods:</strong> Give a concise explanation of the methods used. For example, if using K-Means clustering, describe what it is, how it works, the inputs and outputs, and key hyperparameters.</li>
-<li><strong>Code:</strong> Include the code you used to implement your workflow.</li>
-<li><strong>Summary and Interpretation of Results:</strong> Summarize your findings, interpret the results, and discuss their technical implications.</li>
-</ul>
-</section>
-<section id="what-to-address" class="level2">
-<h2 class="anchored" data-anchor-id="what-to-address">What to address</h2>
-<p>The following is a list of some of the things you should address on this page. This list is not exhaustive, and you should use your judgment to decide what is most relevant to your project.</p>
-<p>Please do some form of “Feature selection” in your project and include a section on it. Discuss the process you went through to select the features that you used in your model, this should be done for both classification models and regression models. What did you include and why? What did you exclude? What was the reasoning behind your decisions? This section can be included here, or you can make a new page in the dropdown menu for it.</p>
-<p>Please break this page into a “regression” section, “binary classification” section, and a “Multi-class classification” section. For each case you should try multiple methods, including those discussed in class, and compare and contrast their preformance and results.</p>
-</section>
+<p>In this page, we use <strong>supervised learning</strong> to answer the question. Three classification tasks look at time at three scales:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Task</th>
+<th>Target</th>
+<th>Classes</th>
+<th>Question it answers</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Binary classification</strong></td>
+<td>Before or after the Declaration</td>
+<td><code>pre</code> (1771–1775), <code>post</code> (1777–1781)</td>
+<td>Did front-page language change across independence?</td>
+</tr>
+<tr class="even">
+<td><strong>Multi-class: year</strong></td>
+<td>Year of publication</td>
+<td>10 years (1771–1775, 1777–1781)</td>
+<td>Does language track specific years and the events in them?</td>
+</tr>
+<tr class="odd">
+<td><strong>Multi-class: month</strong></td>
+<td>Month of publication</td>
+<td>12 months</td>
+<td>Is there a seasonal pattern in front-page content?</td>
+</tr>
+</tbody>
+</table>
+<p>The dataset holds <strong>1,830 front pages from 18 newspaper titles</strong>.</p>
+<section id="methods" class="level1">
+<h1>Methods</h1>
 <section id="data-preprocessing" class="level2">
-<h2 class="anchored" data-anchor-id="data-preprocessing">Data Preprocessing</h2>
-<ol type="1">
-<li><strong>Normalization or Standardization</strong>: Apply techniques to scale the data appropriately.</li>
-<li><strong>Feature Selection or Extraction</strong>: Identify and select the most relevant features for your analysis.</li>
-<li><strong>Encoding Categorical Variables</strong>: Convert categorical variables into a suitable format for modeling.</li>
-</ol>
+<h2 class="anchored" data-anchor-id="data-preprocessing">Data preprocessing</h2>
+<p>Each page’s cleaned word list is joined into a string and turned into numbers with term frequency × inverse document frequency:</p>
+<p><span class="math display">\[\text{tfidf}(t,d) = \big(1 + \log \text{tf}(t,d)\big) \cdot \left(\log\frac{1+N}{1+\text{df}(t)} + 1\right)\]</span></p>
+<section id="normalization" class="level3">
+<h3 class="anchored" data-anchor-id="normalization">Normalization</h3>
+<p>Each page’s TF-IDF vector is <strong>L2-normalized</strong> to unit length, which removes the effect of page length: a long page and a short page with the same mix of words get the same vector. Column-wise z-score standardization is not used. The matrix is sparse, and centering it would make it dense, and would destroy the meaning of zero as “word absent”. Random forests are unaffected by scale, and the linear and cosine-distance models work directly on the normalized vectors.</p>
+</section>
+<section id="encoding-categorical-variables" class="level3">
+<h3 class="anchored" data-anchor-id="encoding-categorical-variables">Encoding categorical variables</h3>
+<p>The targets are label-encoded: <code>pre</code> = 0 and <code>post</code> = 1, months 1–12 → 0–11, and years 1771–1781 → 0–9. The words themselves are encoded by TF-IDF.</p>
+<p><strong>1. Which variables to use.</strong></p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Variable</th>
+<th>Decision</th>
+<th>Reason</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Page text (<code>word_list</code>)</td>
+<td><strong>Included</strong></td>
+<td>It is the signal under study: does language change over time?</td>
+</tr>
+<tr class="even">
+<td><code>date</code>, <code>year</code>, <code>month</code>, <code>declaration</code>, <code>file_name</code></td>
+<td><strong>Excluded</strong></td>
+<td>Direct targets of classification</td>
+</tr>
+<tr class="odd">
+<td><code>title</code> (newspaper)</td>
+<td><strong>Excluded</strong></td>
+<td>Per EDA, newspaper changed by time period. This prevent data leakage.</td>
+</tr>
+<tr class="even">
+<td><code>n_words</code> (page length)</td>
+<td><strong>Excluded</strong></td>
+<td>Computed for exploration only.</td>
+</tr>
+</tbody>
+</table>
+</section>
 </section>
 <section id="model-selection" class="level2">
-<h2 class="anchored" data-anchor-id="model-selection">Model Selection</h2>
-<ol type="1">
-<li><strong>Model Rationale</strong>: Explain the reasons for selecting specific models or algorithms.</li>
-<li><strong>Overview of Algorithms</strong>: Provide a brief overview of the algorithms used</li>
-</ol>
+<h2 class="anchored" data-anchor-id="model-selection">Model selection</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Model</th>
+<th>Why it is included</th>
+<th>Hyperparameters tuned</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Majority-class baseline</strong></td>
+<td>Lower bound: always predicts the most common class</td>
+<td>none</td>
+</tr>
+<tr class="even">
+<td><strong>Logistic regression</strong></td>
+<td>Linear, interpretable (one weight per word), strong on sparse text</td>
+<td>inverse regularization strength <code>C</code></td>
+</tr>
+<tr class="odd">
+<td><strong>Random forest</strong></td>
+<td>Nonlinear, can combine words; a contrast to the linear model</td>
+<td><code>max_features</code> (with 300 trees)</td>
+</tr>
+<tr class="even">
+<td><strong>k-nearest neighbors</strong></td>
+<td>Instance-based: classifies a page by the most similar pages</td>
+<td><code>n_neighbors</code>, <code>weights</code></td>
+</tr>
+</tbody>
+</table>
 </section>
 <section id="training-and-testing-strategy" class="level2">
-<h2 class="anchored" data-anchor-id="training-and-testing-strategy">Training and Testing Strategy</h2>
-<ol type="1">
-<li><strong>Split Methods</strong>: Detail the splitting methods used (e.g., train-test split, cross-validation).</li>
-<li><strong>Dataset Proportions</strong>: Specify the proportions used for splitting the dataset.</li>
-</ol>
+<h2 class="anchored" data-anchor-id="training-and-testing-strategy">Training and testing strategy</h2>
+<p>The data is split <strong>70% train / 15% validation / 15% test</strong>, giving 1,281 / 274 / 275 pages. Two splits are made, each <strong>stratified</strong> so that every class keeps the same share in every part:</p>
+<ul>
+<li><strong>split 1, by month:</strong> used for the binary and month tasks;</li>
+<li><strong>split 2, by year:</strong> used for the year task.</li>
+</ul>
 </section>
-<section id="model-evaluation-metrics" class="level2">
-<h2 class="anchored" data-anchor-id="model-evaluation-metrics">Model Evaluation Metrics</h2>
-<ol type="1">
-<li><strong>Binary Classification Metrics</strong>: Discuss metrics such as accuracy, precision, recall, F1 score, and ROC-AUC.</li>
-<li><strong>Multiclass Classification Metrics</strong>: Include metrics such as confusion matrix and macro/micro F1 score.</li>
-<li><strong>Regression Metrics</strong>: Explain metrics such as RMSE, MAE, and R-squared, parity plots, etc.</li>
-</ol>
-</section>
-<section id="results" class="level2">
-<h2 class="anchored" data-anchor-id="results">Results</h2>
-<ol type="1">
-<li><strong>Model Performance Summary</strong>: Provide a summary of the model’s performance.</li>
-<li><strong>Visualizations</strong>: Include visualizations of results (e.g., ROC curves, feature importance plots).</li>
-</ol>
-</section>
-<section id="discussion" class="level2">
-<h2 class="anchored" data-anchor-id="discussion">Discussion</h2>
-<ol type="1">
-<li><strong>Result Interpretation</strong>: Interpret the results obtained from the analysis.</li>
-<li><strong>Model Performance Comparison</strong>: Compare the performance of different models.</li>
-<li><strong>Insights Gained</strong>: Share insights learned from the analysis.</li>
-</ol>
+<section id="evaluation-metrics" class="level2">
+<h2 class="anchored" data-anchor-id="evaluation-metrics">Evaluation metrics</h2>
+<p><strong>Binary</strong> (positive class = <code>post</code>):</p>
+<ul>
+<li><strong>Accuracy:</strong> share of pages labeled correctly.</li>
+<li><strong>Precision:</strong> of the pages predicted <code>post</code>, the share that really are.</li>
+<li><strong>Recall:</strong> of the real <code>post</code> pages, the share that were found.</li>
+<li><strong>F1:</strong> harmonic mean of precision and recall. Used for model selection.</li>
+<li><strong>ROC-AUC:</strong> probability that a random <code>post</code> page is scored above a random <code>pre</code> page, over all thresholds.</li>
+</ul>
+<p><strong>Multi-class:</strong></p>
+<ul>
+<li><strong>Confusion matrix:</strong> which years or months are mixed up with which.</li>
+<li><strong>Weighted F1:</strong> per-class F1 averaged by class size. Used for model selection.</li>
+<li><strong>Macro F1:</strong> per-class F1 averaged equally over classes. Shown in each classification report.</li>
+<li><strong>Mean class error:</strong> average distance between predicted and true class, in years or months.</li>
+</ul>
 </section>
 </section>
 <section id="code" class="level1">
 <h1>Code</h1>
-<p>Provide the source code used for this section of the project here.</p>
-<p>If you’re using a package for code organization, you can import it at this point. However, make sure that the <strong>actual workflow steps</strong>—including data processing, analysis, and other key tasks—are conducted and clearly demonstrated on this page. The goal is to show the technical flow of your project, highlighting how the code is executed to achieve your results.</p>
-<p>If relevant, link to additional documentation or external references that explain any complex components. This section should give readers a clear view of how the project is implemented from a technical perspective.</p>
-<p>Remember, this page is a technical narrative, NOT just a notebook with a collection of code cells, include in-line Prose, to describe what is going on.</p>
+<div id="cell-4" class="cell" data-execution_count="21">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> json</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> warnings</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.model_selection <span class="im">import</span> train_test_split, ParameterGrid</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.feature_extraction.text <span class="im">import</span> TfidfVectorizer</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.feature_selection <span class="im">import</span> SelectKBest, chi2</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.pipeline <span class="im">import</span> Pipeline</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.preprocessing <span class="im">import</span> LabelEncoder, OneHotEncoder</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.dummy <span class="im">import</span> DummyClassifier</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.naive_bayes <span class="im">import</span> MultinomialNB</span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.linear_model <span class="im">import</span> LogisticRegression</span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a><span class="co">#from sklearn.svm import LinearSVC</span></span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.ensemble <span class="im">import</span> RandomForestClassifier</span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.neighbors <span class="im">import</span> KNeighborsClassifier</span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.metrics <span class="im">import</span> (accuracy_score, precision_score, recall_score, f1_score,</span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>                             roc_auc_score, roc_curve, confusion_matrix,</span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>                             ConfusionMatrixDisplay, classification_report)</span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>warnings.filterwarnings(<span class="st">"ignore"</span>, category<span class="op">=</span><span class="pp">UserWarning</span>)</span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a>SEED <span class="op">=</span> <span class="dv">3275</span></span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a>pd.set_option(<span class="st">"display.precision"</span>, <span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<section id="data" class="level2">
+<h2 class="anchored" data-anchor-id="data">Data</h2>
+<p>The cleaned data is loaded, and each page’s word list is joined back into one string for the TF-IDF vectorizer. Dates are parsed, and year and month are stored as integers.</p>
+<div id="cell-6" class="cell" data-execution_count="22">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="cf">with</span> <span class="bu">open</span>(<span class="st">"../../Data/processed-data/cleaned_text_data.json"</span>, encoding<span class="op">=</span><span class="st">"utf-8"</span>) <span class="im">as</span> f:</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>    records <span class="op">=</span> json.load(f)</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>df <span class="op">=</span> pd.DataFrame(records)</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>df[<span class="st">"text"</span>] <span class="op">=</span> df[<span class="st">"word_list"</span>].<span class="bu">apply</span>(<span class="st">" "</span>.join)</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>df[<span class="st">"n_words"</span>] <span class="op">=</span> df[<span class="st">"word_list"</span>].<span class="bu">apply</span>(<span class="bu">len</span>)</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>df[<span class="st">"date"</span>] <span class="op">=</span> pd.to_datetime(df[<span class="st">"date"</span>], <span class="bu">format</span><span class="op">=</span><span class="st">"%Y%m</span><span class="sc">%d</span><span class="st">"</span>)</span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>df[<span class="st">"year"</span>] <span class="op">=</span> df[<span class="st">"year"</span>].astype(<span class="bu">int</span>)</span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>df[<span class="st">"month"</span>] <span class="op">=</span> df[<span class="st">"month"</span>].astype(<span class="bu">int</span>)</span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span><span class="bu">len</span>(df)<span class="sc">}</span><span class="ss"> pages, </span><span class="sc">{</span>df[<span class="st">'title'</span>]<span class="sc">.</span>nunique()<span class="sc">}</span><span class="ss"> newspaper titles"</span>)</span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>df[[<span class="st">"title"</span>, <span class="st">"date"</span>, <span class="st">"year"</span>, <span class="st">"month"</span>, <span class="st">"declaration"</span>]]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>1830 pages, 18 newspaper titles</code></pre>
+</div>
+<div class="cell-output cell-output-display" data-execution_count="22">
+<div>
 
 
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">title</th>
+<th data-quarto-table-cell-role="th">date</th>
+<th data-quarto-table-cell-role="th">year</th>
+<th data-quarto-table-cell-role="th">month</th>
+<th data-quarto-table-cell-role="th">declaration</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">0</th>
+<td>Dunlap's_Pennsylvania_packet_,_The_general_adv...</td>
+<td>1773-10-25</td>
+<td>1773</td>
+<td>10</td>
+<td>pre</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">1</th>
+<td>Dunlap's_Pennsylvania_packet_,_The_general_adv...</td>
+<td>1773-11-01</td>
+<td>1773</td>
+<td>11</td>
+<td>pre</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">2</th>
+<td>Dunlap's_Pennsylvania_packet_,_The_general_adv...</td>
+<td>1773-11-08</td>
+<td>1773</td>
+<td>11</td>
+<td>pre</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">3</th>
+<td>Dunlap's_Pennsylvania_packet_,_The_general_adv...</td>
+<td>1773-11-15</td>
+<td>1773</td>
+<td>11</td>
+<td>pre</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">4</th>
+<td>Dunlap's_Pennsylvania_packet_,_The_general_adv...</td>
+<td>1773-11-22</td>
+<td>1773</td>
+<td>11</td>
+<td>pre</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">...</th>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">1825</th>
+<td>The_royal_gazette</td>
+<td>1781-12-01</td>
+<td>1781</td>
+<td>12</td>
+<td>post</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">1826</th>
+<td>The_royal_gazette</td>
+<td>1781-12-05</td>
+<td>1781</td>
+<td>12</td>
+<td>post</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">1827</th>
+<td>The_royal_gazette</td>
+<td>1781-12-08</td>
+<td>1781</td>
+<td>12</td>
+<td>post</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">1828</th>
+<td>The_royal_gazette</td>
+<td>1781-12-26</td>
+<td>1781</td>
+<td>12</td>
+<td>post</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">1829</th>
+<td>The_royal_gazette</td>
+<td>1781-12-29</td>
+<td>1781</td>
+<td>12</td>
+<td>post</td>
+</tr>
+</tbody>
+</table>
+
+<p>1830 rows × 5 columns</p>
+</div>
+</div>
+</div>
+<p>The three targets have very different distributions. Months are roughly balanced. Years are not: coverage grows over time, from only a few dozen pages in 1771 to over 300 in 1779. And about <strong>two-thirds of pages are <code>post</code></strong>, so a model that always answers <code>post</code> is already right 67% of the time. That is why the majority-class baseline is reported throughout, and why F1 rather than accuracy is used to choose models.</p>
+<div id="cell-8" class="cell" data-execution_count="23">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>fig, axes <span class="op">=</span> plt.subplots(<span class="dv">1</span>, <span class="dv">3</span>, figsize<span class="op">=</span>(<span class="dv">15</span>, <span class="dv">5</span>))</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>df[<span class="st">"month"</span>].value_counts().sort_index().plot.bar(ax<span class="op">=</span>axes[<span class="dv">0</span>], color<span class="op">=</span><span class="st">"#775e38"</span>)</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">0</span>].<span class="bu">set</span>(title<span class="op">=</span><span class="st">"Pages per month"</span>, xlabel<span class="op">=</span><span class="st">"Months"</span>, ylabel<span class="op">=</span><span class="st">"Number of Pages"</span>)</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>df[<span class="st">"year"</span>].value_counts().sort_index().plot.bar(ax<span class="op">=</span>axes[<span class="dv">1</span>], color<span class="op">=</span><span class="st">"#385177"</span>)</span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">1</span>].<span class="bu">set</span>(title<span class="op">=</span><span class="st">"Pages per years"</span>, xlabel<span class="op">=</span><span class="st">"Years"</span>, ylabel<span class="op">=</span><span class="st">"Number of Pages"</span>)</span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>df[<span class="st">"declaration"</span>].value_counts().reindex([<span class="st">"pre"</span>, <span class="st">"post"</span>]).plot.bar(ax<span class="op">=</span>axes[<span class="dv">2</span>], color<span class="op">=</span>[<span class="st">"#773851"</span>, <span class="st">"#517738"</span>])</span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">2</span>].<span class="bu">set</span>(title<span class="op">=</span><span class="st">"Pre / post Declaration of Independence (binary target)"</span>, xlabel<span class="op">=</span><span class="st">""</span>, ylabel<span class="op">=</span><span class="st">"Number of Pages"</span>)</span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()</span>
+<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="main_files/figure-html/cell-4-output-1.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="split-dataset" class="level2">
+<h2 class="anchored" data-anchor-id="split-dataset">Split dataset</h2>
+<p><code>make_split</code> performs the 70/15/15 split in two stages: 30% is held out first, then split in half into validation and test. Both stages stratify by the given column. The crosstabs confirm that every month (split 1) and every year (split 2) has the same share in each part.</p>
+<div id="cell-10" class="cell" data-execution_count="24">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> make_split(strat_col):</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>    idx <span class="op">=</span> np.arange(<span class="bu">len</span>(df))</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>    tr, temp <span class="op">=</span> train_test_split(idx, test_size<span class="op">=</span><span class="fl">0.30</span>, stratify<span class="op">=</span>df[strat_col], random_state<span class="op">=</span>SEED)</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>    va, te <span class="op">=</span> train_test_split(temp, test_size<span class="op">=</span><span class="fl">0.50</span>,</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>                              stratify<span class="op">=</span>df[strat_col].iloc[temp], random_state<span class="op">=</span>SEED)</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> tr, va, te</span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> show_split(splits, strat_col):</span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>    summary <span class="op">=</span> pd.DataFrame({name: {<span class="st">"pages"</span>: <span class="bu">len</span>(i)} <span class="cf">for</span> name, i <span class="kw">in</span> splits.items()}).T</span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>    summary[<span class="st">"pages"</span>] <span class="op">=</span> summary[<span class="st">"pages"</span>].astype(<span class="bu">int</span>)</span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a>    display(summary)</span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a>    split_label <span class="op">=</span> pd.Series({i: s <span class="cf">for</span> s, ix <span class="kw">in</span> splits.items() <span class="cf">for</span> i <span class="kw">in</span> ix}).sort_index().values</span>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a>    display(pd.crosstab(split_label, df[strat_col], rownames<span class="op">=</span>[<span class="st">"split"</span>]))</span>
+<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-17"><a href="#cb5-17" aria-hidden="true" tabindex="-1"></a><span class="co"># Split 1:  by month</span></span>
+<span id="cb5-18"><a href="#cb5-18" aria-hidden="true" tabindex="-1"></a>idx_train, idx_val, idx_test <span class="op">=</span> make_split(<span class="st">"month"</span>)</span>
+<span id="cb5-19"><a href="#cb5-19" aria-hidden="true" tabindex="-1"></a>splits <span class="op">=</span> {<span class="st">"train"</span>: idx_train, <span class="st">"val"</span>: idx_val, <span class="st">"test"</span>: idx_test}</span>
+<span id="cb5-20"><a href="#cb5-20" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Split stratified by month"</span>)</span>
+<span id="cb5-21"><a href="#cb5-21" aria-hidden="true" tabindex="-1"></a>show_split(splits, <span class="st">"month"</span>)</span>
+<span id="cb5-22"><a href="#cb5-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-23"><a href="#cb5-23" aria-hidden="true" tabindex="-1"></a><span class="co"># Split 2:  by year</span></span>
+<span id="cb5-24"><a href="#cb5-24" aria-hidden="true" tabindex="-1"></a>YEAR_COL <span class="op">=</span> <span class="st">"year"</span></span>
+<span id="cb5-25"><a href="#cb5-25" aria-hidden="true" tabindex="-1"></a>idx_train_yr, idx_val_yr, idx_test_yr <span class="op">=</span> make_split(YEAR_COL)</span>
+<span id="cb5-26"><a href="#cb5-26" aria-hidden="true" tabindex="-1"></a>splits_yr <span class="op">=</span> {<span class="st">"train"</span>: idx_train_yr, <span class="st">"val"</span>: idx_val_yr, <span class="st">"test"</span>: idx_test_yr}</span>
+<span id="cb5-27"><a href="#cb5-27" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Split stratified by year"</span>)</span>
+<span id="cb5-28"><a href="#cb5-28" aria-hidden="true" tabindex="-1"></a>show_split(splits_yr, YEAR_COL)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Split stratified by month</code></pre>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">pages</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">train</th>
+<td>1281</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">val</th>
+<td>274</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">test</th>
+<td>275</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th">month</th>
+<th data-quarto-table-cell-role="th">1</th>
+<th data-quarto-table-cell-role="th">2</th>
+<th data-quarto-table-cell-role="th">3</th>
+<th data-quarto-table-cell-role="th">4</th>
+<th data-quarto-table-cell-role="th">5</th>
+<th data-quarto-table-cell-role="th">6</th>
+<th data-quarto-table-cell-role="th">7</th>
+<th data-quarto-table-cell-role="th">8</th>
+<th data-quarto-table-cell-role="th">9</th>
+<th data-quarto-table-cell-role="th">10</th>
+<th data-quarto-table-cell-role="th">11</th>
+<th data-quarto-table-cell-role="th">12</th>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">split</th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">test</th>
+<td>19</td>
+<td>20</td>
+<td>22</td>
+<td>19</td>
+<td>24</td>
+<td>25</td>
+<td>26</td>
+<td>22</td>
+<td>26</td>
+<td>26</td>
+<td>22</td>
+<td>24</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">train</th>
+<td>89</td>
+<td>96</td>
+<td>104</td>
+<td>89</td>
+<td>113</td>
+<td>114</td>
+<td>118</td>
+<td>104</td>
+<td>120</td>
+<td>118</td>
+<td>103</td>
+<td>113</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">val</th>
+<td>20</td>
+<td>21</td>
+<td>22</td>
+<td>19</td>
+<td>24</td>
+<td>24</td>
+<td>25</td>
+<td>22</td>
+<td>25</td>
+<td>25</td>
+<td>22</td>
+<td>25</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Split stratified by year</code></pre>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">pages</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">train</th>
+<td>1281</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">val</th>
+<td>274</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">test</th>
+<td>275</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th">year</th>
+<th data-quarto-table-cell-role="th">1771</th>
+<th data-quarto-table-cell-role="th">1772</th>
+<th data-quarto-table-cell-role="th">1773</th>
+<th data-quarto-table-cell-role="th">1774</th>
+<th data-quarto-table-cell-role="th">1775</th>
+<th data-quarto-table-cell-role="th">1777</th>
+<th data-quarto-table-cell-role="th">1778</th>
+<th data-quarto-table-cell-role="th">1779</th>
+<th data-quarto-table-cell-role="th">1780</th>
+<th data-quarto-table-cell-role="th">1781</th>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">split</th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">test</th>
+<td>5</td>
+<td>9</td>
+<td>14</td>
+<td>28</td>
+<td>30</td>
+<td>25</td>
+<td>28</td>
+<td>49</td>
+<td>41</td>
+<td>46</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">train</th>
+<td>22</td>
+<td>43</td>
+<td>68</td>
+<td>129</td>
+<td>137</td>
+<td>120</td>
+<td>132</td>
+<td>225</td>
+<td>193</td>
+<td>212</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">val</th>
+<td>5</td>
+<td>10</td>
+<td>15</td>
+<td>27</td>
+<td>29</td>
+<td>26</td>
+<td>28</td>
+<td>48</td>
+<td>41</td>
+<td>45</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+</section>
+<section id="encoding-the-targets" class="level2">
+<h2 class="anchored" data-anchor-id="encoding-the-targets">Encoding the targets</h2>
+<p>The targets are label-encoded. <code>pre</code> / <code>post</code> is fixed to 0 / 1 so that <code>post</code> is the positive class. Month and year labels keep their natural numbers (1–12, 1771–1781), so plots and reports read naturally.</p>
+<div id="cell-12" class="cell" data-execution_count="25">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>y_bin_enc <span class="op">=</span> LabelEncoder().fit([<span class="st">"pre"</span>, <span class="st">"post"</span>])</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>y_bin_enc.classes_ <span class="op">=</span> np.array([<span class="st">"pre"</span>, <span class="st">"post"</span>])</span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>y_bin <span class="op">=</span> y_bin_enc.transform(df[<span class="st">"declaration"</span>])</span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>y_month_enc <span class="op">=</span> LabelEncoder().fit(df[<span class="st">"month"</span>])</span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>y_month <span class="op">=</span> y_month_enc.transform(df[<span class="st">"month"</span>])</span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a>MONTH_LABELS <span class="op">=</span> [<span class="bu">str</span>(m) <span class="cf">for</span> m <span class="kw">in</span> y_month_enc.classes_]</span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a>YEAR_COL <span class="op">=</span> <span class="st">"year"</span> </span>
+<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a>df[YEAR_COL] <span class="op">=</span> df[YEAR_COL].astype(<span class="bu">int</span>)</span>
+<span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1"></a>y_year_enc <span class="op">=</span> LabelEncoder().fit(df[YEAR_COL])</span>
+<span id="cb8-12"><a href="#cb8-12" aria-hidden="true" tabindex="-1"></a>y_year <span class="op">=</span> y_year_enc.transform(df[YEAR_COL])</span>
+<span id="cb8-13"><a href="#cb8-13" aria-hidden="true" tabindex="-1"></a>YEAR_LABELS <span class="op">=</span> [<span class="bu">str</span>(y) <span class="cf">for</span> y <span class="kw">in</span> y_year_enc.classes_]</span>
+<span id="cb8-14"><a href="#cb8-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-15"><a href="#cb8-15" aria-hidden="true" tabindex="-1"></a>X_text <span class="op">=</span> df[<span class="st">"text"</span>].values</span>
+<span id="cb8-16"><a href="#cb8-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-17"><a href="#cb8-17" aria-hidden="true" tabindex="-1"></a><span class="co"># print("binary classes:", dict(zip(y_bin_enc.classes_, range(2))))</span></span>
+<span id="cb8-18"><a href="#cb8-18" aria-hidden="true" tabindex="-1"></a><span class="co"># print("month classes: ", dict(zip(MONTH_LABELS, range(len(MONTH_LABELS)))))</span></span>
+<span id="cb8-19"><a href="#cb8-19" aria-hidden="true" tabindex="-1"></a><span class="co"># print("year classes:  ", dict(zip(YEAR_LABELS, range(len(YEAR_LABELS)))))</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section>
+<section id="modeling-pipeline-and-tuning" class="level2">
+<h2 class="anchored" data-anchor-id="modeling-pipeline-and-tuning">Modeling pipeline and tuning</h2>
+<p><code>make_pipeline</code> chains the three preprocessing and feature-selection steps with a classifier: TF-IDF → chi-squared selection of the top <em>k</em> words → model.</p>
+<p><code>tune_and_test</code> runs the strategy described above for every model:</p>
+<ol type="1">
+<li>grid-search <em>k</em> and the model’s hyperparameters on the validation set;</li>
+<li>keep the combination with the best validation F1;</li>
+<li>refit it on train + validation.</li>
+</ol>
+<p>It returns the tuning table and the fitted models. <code>scores_for</code> returns the probability (or decision score) for the positive class, which ROC-AUC needs.</p>
+<div id="cell-14" class="cell" data-execution_count="26">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> make_pipeline(clf, k):</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> Pipeline([</span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>        (<span class="st">"tfidf"</span>, TfidfVectorizer(token_pattern<span class="op">=</span><span class="vs">r"</span><span class="dv">\S</span><span class="op">+</span><span class="vs">"</span>, sublinear_tf<span class="op">=</span><span class="va">True</span>, min_df<span class="op">=</span><span class="dv">5</span>, max_df<span class="op">=</span><span class="fl">0.9</span>)),</span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>        (<span class="st">"select"</span>, SelectKBest(chi2, k<span class="op">=</span>k)),</span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>        (<span class="st">"clf"</span>, clf),</span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>    ])</span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a>K_GRID <span class="op">=</span> [<span class="dv">500</span>, <span class="dv">1000</span>, <span class="dv">2000</span>, <span class="st">"all"</span>]</span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a>MODELS <span class="op">=</span> {</span>
+<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Baseline (majority)"</span>: (DummyClassifier(strategy<span class="op">=</span><span class="st">"most_frequent"</span>), {}),</span>
+<span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Logistic Regression"</span>: (LogisticRegression(max_iter<span class="op">=</span><span class="dv">5000</span>, class_weight<span class="op">=</span><span class="st">"balanced"</span>),</span>
+<span id="cb9-13"><a href="#cb9-13" aria-hidden="true" tabindex="-1"></a>                            {<span class="st">"C"</span>: [<span class="fl">0.1</span>, <span class="dv">1</span>, <span class="dv">10</span>, <span class="dv">100</span>]}),</span>
+<span id="cb9-14"><a href="#cb9-14" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Random Forest"</span>:       (RandomForestClassifier(class_weight<span class="op">=</span><span class="st">"balanced"</span>, random_state<span class="op">=</span>SEED, n_jobs<span class="op">=-</span><span class="dv">1</span>),</span>
+<span id="cb9-15"><a href="#cb9-15" aria-hidden="true" tabindex="-1"></a>                            {<span class="st">"n_estimators"</span>: [<span class="dv">300</span>], <span class="st">"max_features"</span>: [<span class="st">"sqrt"</span>, <span class="fl">0.1</span>]}),</span>
+<span id="cb9-16"><a href="#cb9-16" aria-hidden="true" tabindex="-1"></a>    <span class="st">"k-NN"</span>:                (KNeighborsClassifier(metric<span class="op">=</span><span class="st">"cosine"</span>),</span>
+<span id="cb9-17"><a href="#cb9-17" aria-hidden="true" tabindex="-1"></a>                            {<span class="st">"n_neighbors"</span>: [<span class="dv">3</span>, <span class="dv">5</span>, <span class="dv">9</span>, <span class="dv">15</span>], <span class="st">"weights"</span>: [<span class="st">"uniform"</span>, <span class="st">"distance"</span>]}),</span>
+<span id="cb9-18"><a href="#cb9-18" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb9-19"><a href="#cb9-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-20"><a href="#cb9-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-21"><a href="#cb9-21" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> tune_and_test(y, average, tr_idx<span class="op">=</span><span class="va">None</span>, va_idx<span class="op">=</span><span class="va">None</span>):</span>
+<span id="cb9-22"><a href="#cb9-22" aria-hidden="true" tabindex="-1"></a>    tr_idx <span class="op">=</span> idx_train <span class="cf">if</span> tr_idx <span class="kw">is</span> <span class="va">None</span> <span class="cf">else</span> tr_idx</span>
+<span id="cb9-23"><a href="#cb9-23" aria-hidden="true" tabindex="-1"></a>    va_idx <span class="op">=</span> idx_val <span class="cf">if</span> va_idx <span class="kw">is</span> <span class="va">None</span> <span class="cf">else</span> va_idx</span>
+<span id="cb9-24"><a href="#cb9-24" aria-hidden="true" tabindex="-1"></a>    rows, fitted <span class="op">=</span> [], {}</span>
+<span id="cb9-25"><a href="#cb9-25" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> name, (clf, grid) <span class="kw">in</span> MODELS.items():</span>
+<span id="cb9-26"><a href="#cb9-26" aria-hidden="true" tabindex="-1"></a>        best <span class="op">=</span> (<span class="op">-</span><span class="dv">1</span>, <span class="va">None</span>, <span class="va">None</span>)</span>
+<span id="cb9-27"><a href="#cb9-27" aria-hidden="true" tabindex="-1"></a>        k_values <span class="op">=</span> [K_GRID[<span class="op">-</span><span class="dv">1</span>]] <span class="cf">if</span> name.startswith(<span class="st">"Baseline"</span>) <span class="cf">else</span> K_GRID</span>
+<span id="cb9-28"><a href="#cb9-28" aria-hidden="true" tabindex="-1"></a>        <span class="cf">for</span> k <span class="kw">in</span> k_values:</span>
+<span id="cb9-29"><a href="#cb9-29" aria-hidden="true" tabindex="-1"></a>            <span class="cf">for</span> params <span class="kw">in</span> ParameterGrid(grid):</span>
+<span id="cb9-30"><a href="#cb9-30" aria-hidden="true" tabindex="-1"></a>                pipe <span class="op">=</span> make_pipeline(clf, k).set_params(<span class="op">**</span>{<span class="ss">f"clf__</span><span class="sc">{</span>p<span class="sc">}</span><span class="ss">"</span>: v <span class="cf">for</span> p, v <span class="kw">in</span> params.items()})</span>
+<span id="cb9-31"><a href="#cb9-31" aria-hidden="true" tabindex="-1"></a>                pipe.fit(X_text[tr_idx], y[tr_idx])</span>
+<span id="cb9-32"><a href="#cb9-32" aria-hidden="true" tabindex="-1"></a>                score <span class="op">=</span> f1_score(y[va_idx], pipe.predict(X_text[va_idx]), average<span class="op">=</span>average)</span>
+<span id="cb9-33"><a href="#cb9-33" aria-hidden="true" tabindex="-1"></a>                <span class="cf">if</span> score <span class="op">&gt;</span> best[<span class="dv">0</span>]:</span>
+<span id="cb9-34"><a href="#cb9-34" aria-hidden="true" tabindex="-1"></a>                    best <span class="op">=</span> (score, k, params)</span>
+<span id="cb9-35"><a href="#cb9-35" aria-hidden="true" tabindex="-1"></a>        val_f1, k, params <span class="op">=</span> best</span>
+<span id="cb9-36"><a href="#cb9-36" aria-hidden="true" tabindex="-1"></a>        final <span class="op">=</span> make_pipeline(clf, k).set_params(<span class="op">**</span>{<span class="ss">f"clf__</span><span class="sc">{</span>p<span class="sc">}</span><span class="ss">"</span>: v <span class="cf">for</span> p, v <span class="kw">in</span> params.items()})</span>
+<span id="cb9-37"><a href="#cb9-37" aria-hidden="true" tabindex="-1"></a>        tr <span class="op">=</span> np.concatenate([tr_idx, va_idx])</span>
+<span id="cb9-38"><a href="#cb9-38" aria-hidden="true" tabindex="-1"></a>        final.fit(X_text[tr], y[tr])</span>
+<span id="cb9-39"><a href="#cb9-39" aria-hidden="true" tabindex="-1"></a>        fitted[name] <span class="op">=</span> final</span>
+<span id="cb9-40"><a href="#cb9-40" aria-hidden="true" tabindex="-1"></a>        rows.append({<span class="st">"model"</span>: name, <span class="st">"k features"</span>: k,</span>
+<span id="cb9-41"><a href="#cb9-41" aria-hidden="true" tabindex="-1"></a>                     <span class="st">"params"</span>: <span class="st">", "</span>.join(<span class="ss">f"</span><span class="sc">{</span>p<span class="sc">}</span><span class="ss">=</span><span class="sc">{</span>v<span class="sc">}</span><span class="ss">"</span> <span class="cf">for</span> p, v <span class="kw">in</span> params.items()) <span class="kw">or</span> <span class="st">"-"</span>,</span>
+<span id="cb9-42"><a href="#cb9-42" aria-hidden="true" tabindex="-1"></a>                     <span class="st">"val F1"</span>: val_f1})</span>
+<span id="cb9-43"><a href="#cb9-43" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> pd.DataFrame(rows).set_index(<span class="st">"model"</span>), fitted</span>
+<span id="cb9-44"><a href="#cb9-44" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-45"><a href="#cb9-45" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-46"><a href="#cb9-46" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> scores_for(pipe, X):</span>
+<span id="cb9-47"><a href="#cb9-47" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="bu">hasattr</span>(pipe, <span class="st">"predict_proba"</span>):</span>
+<span id="cb9-48"><a href="#cb9-48" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> pipe.predict_proba(X)</span>
+<span id="cb9-49"><a href="#cb9-49" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> pipe.decision_function(X)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section>
+</section>
+<section id="binary-classification-before-vs.-after-the-declaration" class="level1">
+<h1>Binary Classification: Before vs.&nbsp;After the Declaration</h1>
+<div id="cell-16" class="cell" data-execution_count="27">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>bin_tuning, bin_models <span class="op">=</span> tune_and_test(y_bin, average<span class="op">=</span><span class="st">"binary"</span>)</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>bin_tuning</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="27">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">k features</th>
+<th data-quarto-table-cell-role="th">params</th>
+<th data-quarto-table-cell-role="th">val F1</th>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">model</th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Baseline (majority)</th>
+<td>all</td>
+<td>-</td>
+<td>0.752</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Logistic Regression</th>
+<td>all</td>
+<td>C=100</td>
+<td>0.911</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Random Forest</th>
+<td>1000</td>
+<td>max_features=0.1, n_estimators=300</td>
+<td>0.878</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">k-NN</th>
+<td>all</td>
+<td>n_neighbors=3, weights=uniform</td>
+<td>0.911</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<div id="cell-17" class="cell" data-execution_count="28">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>X_test, yb_test <span class="op">=</span> X_text[idx_test], y_bin[idx_test]</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>rows <span class="op">=</span> []</span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> name, pipe <span class="kw">in</span> bin_models.items():</span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>    pred <span class="op">=</span> pipe.predict(X_test)</span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>    s <span class="op">=</span> scores_for(pipe, X_test)</span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a>    s <span class="op">=</span> s[:, <span class="dv">1</span>] <span class="cf">if</span> s.ndim <span class="op">==</span> <span class="dv">2</span> <span class="cf">else</span> s</span>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a>    rows.append({<span class="st">"model"</span>: name,</span>
+<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a>                 <span class="st">"accuracy"</span>: accuracy_score(yb_test, pred),</span>
+<span id="cb11-9"><a href="#cb11-9" aria-hidden="true" tabindex="-1"></a>                 <span class="st">"precision"</span>: precision_score(yb_test, pred, zero_division<span class="op">=</span><span class="dv">0</span>),</span>
+<span id="cb11-10"><a href="#cb11-10" aria-hidden="true" tabindex="-1"></a>                 <span class="st">"recall"</span>: recall_score(yb_test, pred),</span>
+<span id="cb11-11"><a href="#cb11-11" aria-hidden="true" tabindex="-1"></a>                 <span class="st">"F1"</span>: f1_score(yb_test, pred),</span>
+<span id="cb11-12"><a href="#cb11-12" aria-hidden="true" tabindex="-1"></a>                 <span class="st">"ROC-AUC"</span>: roc_auc_score(yb_test, s)})</span>
+<span id="cb11-13"><a href="#cb11-13" aria-hidden="true" tabindex="-1"></a>bin_results <span class="op">=</span> pd.DataFrame(rows).set_index(<span class="st">"model"</span>).sort_values(<span class="st">"F1"</span>, ascending<span class="op">=</span><span class="va">False</span>)</span>
+<span id="cb11-14"><a href="#cb11-14" aria-hidden="true" tabindex="-1"></a>bin_results.style.<span class="bu">format</span>(<span class="st">"</span><span class="sc">{:.3f}</span><span class="st">"</span>).highlight_max(color<span class="op">=</span><span class="st">"#d4edda"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="28">
+<style type="text/css">
+#T_6c8b2_row0_col0, #T_6c8b2_row0_col3, #T_6c8b2_row0_col4, #T_6c8b2_row1_col1, #T_6c8b2_row3_col2 {
+  background-color: #d4edda;
+}
+</style>
+
+<table id="T_6c8b2" class="caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th class="blank level0" data-quarto-table-cell-role="th">&nbsp;</th>
+<th id="T_6c8b2_level0_col0" class="col_heading level0 col0" data-quarto-table-cell-role="th">accuracy</th>
+<th id="T_6c8b2_level0_col1" class="col_heading level0 col1" data-quarto-table-cell-role="th">precision</th>
+<th id="T_6c8b2_level0_col2" class="col_heading level0 col2" data-quarto-table-cell-role="th">recall</th>
+<th id="T_6c8b2_level0_col3" class="col_heading level0 col3" data-quarto-table-cell-role="th">F1</th>
+<th id="T_6c8b2_level0_col4" class="col_heading level0 col4" data-quarto-table-cell-role="th">ROC-AUC</th>
+</tr>
+<tr class="even">
+<th class="index_name level0" data-quarto-table-cell-role="th">model</th>
+<th class="blank col0" data-quarto-table-cell-role="th">&nbsp;</th>
+<th class="blank col1" data-quarto-table-cell-role="th">&nbsp;</th>
+<th class="blank col2" data-quarto-table-cell-role="th">&nbsp;</th>
+<th class="blank col3" data-quarto-table-cell-role="th">&nbsp;</th>
+<th class="blank col4" data-quarto-table-cell-role="th">&nbsp;</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th id="T_6c8b2_level0_row0" class="row_heading level0 row0" data-quarto-table-cell-role="th">Logistic Regression</th>
+<td id="T_6c8b2_row0_col0" class="data row0 col0">0.902</td>
+<td id="T_6c8b2_row0_col1" class="data row0 col1">0.911</td>
+<td id="T_6c8b2_row0_col2" class="data row0 col2">0.946</td>
+<td id="T_6c8b2_row0_col3" class="data row0 col3">0.928</td>
+<td id="T_6c8b2_row0_col4" class="data row0 col4">0.974</td>
+</tr>
+<tr class="even">
+<th id="T_6c8b2_level0_row1" class="row_heading level0 row1" data-quarto-table-cell-role="th">k-NN</th>
+<td id="T_6c8b2_row1_col0" class="data row1 col0">0.880</td>
+<td id="T_6c8b2_row1_col1" class="data row1 col1">0.927</td>
+<td id="T_6c8b2_row1_col2" class="data row1 col2">0.892</td>
+<td id="T_6c8b2_row1_col3" class="data row1 col3">0.909</td>
+<td id="T_6c8b2_row1_col4" class="data row1 col4">0.912</td>
+</tr>
+<tr class="odd">
+<th id="T_6c8b2_level0_row2" class="row_heading level0 row2" data-quarto-table-cell-role="th">Random Forest</th>
+<td id="T_6c8b2_row2_col0" class="data row2 col0">0.847</td>
+<td id="T_6c8b2_row2_col1" class="data row2 col1">0.833</td>
+<td id="T_6c8b2_row2_col2" class="data row2 col2">0.968</td>
+<td id="T_6c8b2_row2_col3" class="data row2 col3">0.895</td>
+<td id="T_6c8b2_row2_col4" class="data row2 col4">0.938</td>
+</tr>
+<tr class="even">
+<th id="T_6c8b2_level0_row3" class="row_heading level0 row3" data-quarto-table-cell-role="th">Baseline (majority)</th>
+<td id="T_6c8b2_row3_col0" class="data row3 col0">0.673</td>
+<td id="T_6c8b2_row3_col1" class="data row3 col1">0.673</td>
+<td id="T_6c8b2_row3_col2" class="data row3 col2">1.000</td>
+<td id="T_6c8b2_row3_col3" class="data row3 col3">0.804</td>
+<td id="T_6c8b2_row3_col4" class="data row3 col4">0.500</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p><strong>Logistic regression is the best model overall:</strong></p>
+<ul>
+<li>accuracy 0.902, F1 0.928, ROC-AUC 0.974;</li>
+<li>it finds 95% of <code>post</code> pages (recall 0.946), and 91% of its <code>post</code> predictions are correct (precision 0.911).</li>
+</ul>
+<p>The baseline’s F1 of 0.804 looks high only because <code>post</code> is the majority class. Its ROC-AUC of 0.500 shows it has no ability to separate the classes.</p>
+<div id="cell-19" class="cell" data-execution_count="29">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>best_bin <span class="op">=</span> bin_results.index[<span class="dv">0</span>]</span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="fl">5.5</span>, <span class="dv">5</span>))</span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>ConfusionMatrixDisplay.from_predictions(yb_test, bin_models[best_bin].predict(X_test),</span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a>                                        display_labels<span class="op">=</span>[<span class="st">"pre"</span>, <span class="st">"post"</span>], cmap<span class="op">=</span><span class="st">"Blues"</span>, ax<span class="op">=</span>ax,</span>
+<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a>                                        colorbar<span class="op">=</span><span class="va">False</span>)</span>
+<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a>ax.set_title(<span class="ss">f"Confusion matrix: </span><span class="sc">{</span>best_bin<span class="sc">}</span><span class="ss"> (test set)"</span>)</span>
+<span id="cb12-8"><a href="#cb12-8" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()<span class="op">;</span> plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="main_files/figure-html/cell-10-output-1.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>The confusion matrix shows where the errors fall:</p>
+<ul>
+<li>17 of 90 <code>pre</code> pages are called <code>post</code> (recall – 0.81);</li>
+<li>10 of 185 <code>post</code> pages are called <code>pre</code> (recall – 0.95).</li>
+</ul>
+<p>The model is better at recognizing the larger class, as expected under class imbalance: when unsure, it leans toward <code>post</code>.</p>
+<section id="which-words-separate-the-two-periods" class="level2">
+<h2 class="anchored" data-anchor-id="which-words-separate-the-two-periods">Which words separate the two periods?</h2>
+<p>Logistic regression assigns each selected word one weight. Positive weights push a page toward <code>post</code>, negative toward <code>pre</code>.</p>
+<div id="cell-21" class="cell" data-execution_count="30">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> lr_word_weights(pipe):</span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>    words <span class="op">=</span> pipe[<span class="st">"tfidf"</span>].get_feature_names_out()[pipe[<span class="st">"select"</span>].get_support()]</span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> words, pipe[<span class="st">"clf"</span>].coef_</span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>words, coef <span class="op">=</span> lr_word_weights(bin_models[<span class="st">"Logistic Regression"</span>])</span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a>w <span class="op">=</span> pd.Series(coef[<span class="dv">0</span>], index<span class="op">=</span>words).sort_values()</span>
+<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a>top <span class="op">=</span> pd.concat([w.head(<span class="dv">15</span>), w.tail(<span class="dv">15</span>)])</span>
+<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-9"><a href="#cb13-9" aria-hidden="true" tabindex="-1"></a>plt.figure(figsize<span class="op">=</span>(<span class="dv">8</span>, <span class="dv">8</span>))</span>
+<span id="cb13-10"><a href="#cb13-10" aria-hidden="true" tabindex="-1"></a>plt.barh(top.index, top.values, color<span class="op">=</span>np.where(top.values <span class="op">&gt;</span> <span class="dv">0</span>, <span class="st">"#773851"</span>, <span class="st">"#517738"</span>))</span>
+<span id="cb13-11"><a href="#cb13-11" aria-hidden="true" tabindex="-1"></a>plt.axvline(<span class="dv">0</span>, color<span class="op">=</span><span class="st">"black"</span>, lw<span class="op">=</span><span class="fl">0.8</span>)</span>
+<span id="cb13-12"><a href="#cb13-12" aria-hidden="true" tabindex="-1"></a>plt.title(<span class="st">"Logistic regression: strongest words</span><span class="ch">\n</span><span class="st">(green = pre, red = post)"</span>)</span>
+<span id="cb13-13"><a href="#cb13-13" aria-hidden="true" tabindex="-1"></a>plt.xlabel(<span class="st">"Coefficient"</span>)</span>
+<span id="cb13-14"><a href="#cb13-14" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()<span class="op">;</span> plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="main_files/figure-html/cell-11-output-1.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>The two lists tell a clear historical story:</p>
+<ul>
+<li><strong>Before independence (<code>pre</code>)</strong>, the strongest words are the vocabulary of <strong>colonial government</strong>: <code>province</code> (by far the strongest), <code>colony</code> and <code>act</code>. Front pages were organized around provincial institutions and acts of Parliament. Alongside them are the words of essays and political argument (<code>influence</code>, <code>consider</code>, <code>write</code>, <code>author</code>, <code>glorious</code>, <code>inspire</code>, <code>temper</code>)</li>
+<li><strong>After independence (<code>post</code>)</strong>, the strongest words are the vocabulary of <strong>war</strong>: <code>enemy</code>, <code>fleet</code>, <code>army</code>, <code>war</code>, <code>convoy</code>, <code>treaty</code>, <code>honor</code> along with <strong>new political order</strong> (<code>independence</code>, <code>declaration</code>, <code>free</code>) and the wartime economy such as<code>depreciation</code></li>
+</ul>
+<p>The change is therefore not just in topic but in <strong>political framing</strong>. The single most predictive feature is the disappearance of the word <code>province</code> which is the term for a colony under the British Crown.</p>
+</section>
+</section>
+<section id="multi-class-classification" class="level1">
+<h1>Multi-class Classification</h1>
+<section id="shared-evaluation-functions" class="level2">
+<h2 class="anchored" data-anchor-id="shared-evaluation-functions">Shared evaluation functions</h2>
+<p>The month and year tasks use the same evaluation code:</p>
+<ul>
+<li><code>class_distance</code>: how many months or years a prediction is off (circular for months);</li>
+<li><code>evaluate_multiclass</code>: builds the test-set results table;</li>
+<li><code>plot_confusion</code>: raw and row-normalized confusion matrices for the best model, plus the per-class report;</li>
+<li><code>plot_class_words</code>: the 10 words with the largest logistic-regression weight for each class.</li>
+</ul>
+<div id="cell-24" class="cell" data-execution_count="31">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Functions for two multiclass classification</span></span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> class_distance(pred, true, n_classes, circular):</span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a>    d <span class="op">=</span> np.<span class="bu">abs</span>(pred <span class="op">-</span> true)</span>
+<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> np.minimum(d, n_classes <span class="op">-</span> d) <span class="cf">if</span> circular <span class="cf">else</span> d</span>
+<span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-7"><a href="#cb14-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-8"><a href="#cb14-8" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> evaluate_multiclass(models, y, test_idx, labels, unit, circular<span class="op">=</span><span class="va">False</span>):</span>
+<span id="cb14-9"><a href="#cb14-9" aria-hidden="true" tabindex="-1"></a>    X_te, y_te <span class="op">=</span> X_text[test_idx], y[test_idx]</span>
+<span id="cb14-10"><a href="#cb14-10" aria-hidden="true" tabindex="-1"></a>    rows <span class="op">=</span> []</span>
+<span id="cb14-11"><a href="#cb14-11" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> name, pipe <span class="kw">in</span> models.items():</span>
+<span id="cb14-12"><a href="#cb14-12" aria-hidden="true" tabindex="-1"></a>        pred <span class="op">=</span> pipe.predict(X_te)</span>
+<span id="cb14-13"><a href="#cb14-13" aria-hidden="true" tabindex="-1"></a>        rows.append({<span class="st">"model"</span>: name,</span>
+<span id="cb14-14"><a href="#cb14-14" aria-hidden="true" tabindex="-1"></a>                     <span class="st">"accuracy"</span>: accuracy_score(y_te, pred),</span>
+<span id="cb14-15"><a href="#cb14-15" aria-hidden="true" tabindex="-1"></a>                     <span class="st">"weighted F1"</span>: f1_score(y_te, pred, average<span class="op">=</span><span class="st">"weighted"</span>),</span>
+<span id="cb14-16"><a href="#cb14-16" aria-hidden="true" tabindex="-1"></a>                     <span class="ss">f"mean |</span><span class="sc">{</span>unit<span class="sc">}</span><span class="ss"> error|"</span>: class_distance(pred, y_te, <span class="bu">len</span>(labels), circular).mean()})</span>
+<span id="cb14-17"><a href="#cb14-17" aria-hidden="true" tabindex="-1"></a>    results <span class="op">=</span> pd.DataFrame(rows).set_index(<span class="st">"model"</span>).sort_values(<span class="st">"weighted F1"</span>, ascending<span class="op">=</span><span class="va">False</span>)</span>
+<span id="cb14-18"><a href="#cb14-18" aria-hidden="true" tabindex="-1"></a>    styled <span class="op">=</span> (results.style.<span class="bu">format</span>(<span class="st">"</span><span class="sc">{:.3f}</span><span class="st">"</span>)</span>
+<span id="cb14-19"><a href="#cb14-19" aria-hidden="true" tabindex="-1"></a>              .highlight_max(subset<span class="op">=</span>[<span class="st">"accuracy"</span>, <span class="st">"weighted F1"</span>], color<span class="op">=</span><span class="st">"#d7dce3"</span>)</span>
+<span id="cb14-20"><a href="#cb14-20" aria-hidden="true" tabindex="-1"></a>              .highlight_min(subset<span class="op">=</span>[<span class="ss">f"mean |</span><span class="sc">{</span>unit<span class="sc">}</span><span class="ss"> error|"</span>], color<span class="op">=</span><span class="st">"#d7dce3"</span>))</span>
+<span id="cb14-21"><a href="#cb14-21" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> results, styled</span>
+<span id="cb14-22"><a href="#cb14-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-23"><a href="#cb14-23" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-24"><a href="#cb14-24" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> plot_confusion(models, results, y, test_idx, labels, unit):</span>
+<span id="cb14-25"><a href="#cb14-25" aria-hidden="true" tabindex="-1"></a>    best <span class="op">=</span> results.index[<span class="dv">0</span>]</span>
+<span id="cb14-26"><a href="#cb14-26" aria-hidden="true" tabindex="-1"></a>    y_te <span class="op">=</span> y[test_idx]</span>
+<span id="cb14-27"><a href="#cb14-27" aria-hidden="true" tabindex="-1"></a>    pred <span class="op">=</span> models[best].predict(X_text[test_idx])</span>
+<span id="cb14-28"><a href="#cb14-28" aria-hidden="true" tabindex="-1"></a>    size <span class="op">=</span> <span class="bu">max</span>(<span class="dv">6</span>, <span class="fl">0.55</span> <span class="op">*</span> <span class="bu">len</span>(labels))</span>
+<span id="cb14-29"><a href="#cb14-29" aria-hidden="true" tabindex="-1"></a>    fig, axes <span class="op">=</span> plt.subplots(<span class="dv">1</span>, <span class="dv">2</span>, figsize<span class="op">=</span>(<span class="dv">2</span> <span class="op">*</span> size <span class="op">+</span> <span class="dv">2</span>, size))</span>
+<span id="cb14-30"><a href="#cb14-30" aria-hidden="true" tabindex="-1"></a>    ConfusionMatrixDisplay.from_predictions(y_te, pred, labels<span class="op">=</span><span class="bu">range</span>(<span class="bu">len</span>(labels)), display_labels<span class="op">=</span>labels,</span>
+<span id="cb14-31"><a href="#cb14-31" aria-hidden="true" tabindex="-1"></a>                                            cmap<span class="op">=</span><span class="st">"Blues"</span>, ax<span class="op">=</span>axes[<span class="dv">0</span>], colorbar<span class="op">=</span><span class="va">False</span>)</span>
+<span id="cb14-32"><a href="#cb14-32" aria-hidden="true" tabindex="-1"></a>    axes[<span class="dv">0</span>].set_title(<span class="ss">f"Confusion matrix: </span><span class="sc">{</span>best<span class="sc">}</span><span class="ss"> (test set, counts)"</span>)</span>
+<span id="cb14-33"><a href="#cb14-33" aria-hidden="true" tabindex="-1"></a>    ConfusionMatrixDisplay.from_predictions(y_te, pred, labels<span class="op">=</span><span class="bu">range</span>(<span class="bu">len</span>(labels)), display_labels<span class="op">=</span>labels,</span>
+<span id="cb14-34"><a href="#cb14-34" aria-hidden="true" tabindex="-1"></a>                                            normalize<span class="op">=</span><span class="st">"true"</span>, values_format<span class="op">=</span><span class="st">".2f"</span>,</span>
+<span id="cb14-35"><a href="#cb14-35" aria-hidden="true" tabindex="-1"></a>                                            cmap<span class="op">=</span><span class="st">"Blues"</span>, ax<span class="op">=</span>axes[<span class="dv">1</span>], colorbar<span class="op">=</span><span class="va">False</span>)</span>
+<span id="cb14-36"><a href="#cb14-36" aria-hidden="true" tabindex="-1"></a>    axes[<span class="dv">1</span>].set_title(<span class="ss">f"Row-normalized (recall per </span><span class="sc">{</span>unit<span class="sc">}</span><span class="ss">)"</span>)</span>
+<span id="cb14-37"><a href="#cb14-37" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> ax <span class="kw">in</span> axes:</span>
+<span id="cb14-38"><a href="#cb14-38" aria-hidden="true" tabindex="-1"></a>        ax.<span class="bu">set</span>(xlabel<span class="op">=</span><span class="ss">f"Predicted </span><span class="sc">{</span>unit<span class="sc">}</span><span class="ss">"</span>, ylabel<span class="op">=</span><span class="ss">f"True </span><span class="sc">{</span>unit<span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb14-39"><a href="#cb14-39" aria-hidden="true" tabindex="-1"></a>    plt.tight_layout()</span>
+<span id="cb14-40"><a href="#cb14-40" aria-hidden="true" tabindex="-1"></a>    plt.show()</span>
+<span id="cb14-41"><a href="#cb14-41" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(classification_report(y_te, pred, labels<span class="op">=</span><span class="bu">range</span>(<span class="bu">len</span>(labels)), target_names<span class="op">=</span>labels, zero_division<span class="op">=</span><span class="dv">0</span>))</span>
+<span id="cb14-42"><a href="#cb14-42" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-43"><a href="#cb14-43" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-44"><a href="#cb14-44" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> plot_class_words(models, labels, unit, n_cols<span class="op">=</span><span class="dv">4</span>, n_words<span class="op">=</span><span class="dv">10</span>):</span>
+<span id="cb14-45"><a href="#cb14-45" aria-hidden="true" tabindex="-1"></a>    words, coef <span class="op">=</span> lr_word_weights(models[<span class="st">"Logistic Regression"</span>])</span>
+<span id="cb14-46"><a href="#cb14-46" aria-hidden="true" tabindex="-1"></a>    n_rows <span class="op">=</span> <span class="bu">int</span>(np.ceil(<span class="bu">len</span>(labels) <span class="op">/</span> n_cols))</span>
+<span id="cb14-47"><a href="#cb14-47" aria-hidden="true" tabindex="-1"></a>    fig, axes <span class="op">=</span> plt.subplots(n_rows, n_cols, figsize<span class="op">=</span>(<span class="fl">4.5</span> <span class="op">*</span> n_cols, <span class="fl">3.6</span> <span class="op">*</span> n_rows))</span>
+<span id="cb14-48"><a href="#cb14-48" aria-hidden="true" tabindex="-1"></a>    axes <span class="op">=</span> np.atleast_1d(axes).ravel()</span>
+<span id="cb14-49"><a href="#cb14-49" aria-hidden="true" tabindex="-1"></a>    colors <span class="op">=</span> plt.cm.tab20(np.linspace(<span class="dv">0</span>, <span class="dv">1</span>, <span class="bu">len</span>(labels)))</span>
+<span id="cb14-50"><a href="#cb14-50" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> c, label <span class="kw">in</span> <span class="bu">enumerate</span>(labels):</span>
+<span id="cb14-51"><a href="#cb14-51" aria-hidden="true" tabindex="-1"></a>        top <span class="op">=</span> pd.Series(coef[c], index<span class="op">=</span>words).nlargest(n_words).iloc[::<span class="op">-</span><span class="dv">1</span>]</span>
+<span id="cb14-52"><a href="#cb14-52" aria-hidden="true" tabindex="-1"></a>        axes[c].barh(top.index, top.values, color<span class="op">=</span>colors[c])</span>
+<span id="cb14-53"><a href="#cb14-53" aria-hidden="true" tabindex="-1"></a>        axes[c].set_title(label)</span>
+<span id="cb14-54"><a href="#cb14-54" aria-hidden="true" tabindex="-1"></a>        axes[c].tick_params(axis<span class="op">=</span><span class="st">"y"</span>, labelsize<span class="op">=</span><span class="dv">9</span>)</span>
+<span id="cb14-55"><a href="#cb14-55" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> ax <span class="kw">in</span> axes[<span class="bu">len</span>(labels):]:</span>
+<span id="cb14-56"><a href="#cb14-56" aria-hidden="true" tabindex="-1"></a>        ax.axis(<span class="st">"off"</span>)</span>
+<span id="cb14-57"><a href="#cb14-57" aria-hidden="true" tabindex="-1"></a>    fig.suptitle(<span class="ss">f"Logistic regression: words most associated with each </span><span class="sc">{</span>unit<span class="sc">}</span><span class="ss">"</span>, y<span class="op">=</span><span class="fl">1.01</span>, fontsize<span class="op">=</span><span class="dv">14</span>)</span>
+<span id="cb14-58"><a href="#cb14-58" aria-hidden="true" tabindex="-1"></a>    plt.tight_layout()</span>
+<span id="cb14-59"><a href="#cb14-59" aria-hidden="true" tabindex="-1"></a>    plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section>
+<section id="month-of-publication" class="level2">
+<h2 class="anchored" data-anchor-id="month-of-publication">Month of Publication</h2>
+<p>This task uses split 1, stratified by month. If front pages followed a seasonal cycle, with shipping, harvest, legislative sessions or winter news, the month would be partly predictable.</p>
+<section id="tuning" class="level3">
+<h3 class="anchored" data-anchor-id="tuning">Tuning</h3>
+<div id="cell-26" class="cell" data-execution_count="32">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>month_tuning, month_models <span class="op">=</span> tune_and_test(y_month, average<span class="op">=</span><span class="st">"weighted"</span>,</span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>                                           tr_idx<span class="op">=</span>idx_train, va_idx<span class="op">=</span>idx_val)</span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>month_tuning</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="32">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">k features</th>
+<th data-quarto-table-cell-role="th">params</th>
+<th data-quarto-table-cell-role="th">val F1</th>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">model</th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Baseline (majority)</th>
+<td>all</td>
+<td>-</td>
+<td>0.015</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Logistic Regression</th>
+<td>2000</td>
+<td>C=10</td>
+<td>0.226</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Random Forest</th>
+<td>1000</td>
+<td>max_features=sqrt, n_estimators=300</td>
+<td>0.201</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">k-NN</th>
+<td>2000</td>
+<td>n_neighbors=5, weights=distance</td>
+<td>0.244</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<p>Validation scores are low for every model. k-NN reaches 0.244 and logistic regression 0.226, against 0.015 for the baseline. k-NN does best with a small, distance-weighted neighborhood (<code>n_neighbors = 5</code>), meaning it relies on each page’s closest matches. That points to how the month signal works, as discussed below.</p>
+</section>
+<section id="results-on-the-test-set" class="level3">
+<h3 class="anchored" data-anchor-id="results-on-the-test-set">Results on the test set</h3>
+<div id="cell-28" class="cell" data-execution_count="33">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>month_results, month_table <span class="op">=</span> evaluate_multiclass(month_models, y_month, idx_test, MONTH_LABELS, unit<span class="op">=</span><span class="st">"month"</span>, circular<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>month_table</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="33">
+<style type="text/css">
+#T_94120_row0_col0, #T_94120_row0_col1, #T_94120_row0_col2 {
+  background-color: #d7dce3;
+}
+</style>
+
+<table id="T_94120" class="caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th class="blank level0" data-quarto-table-cell-role="th">&nbsp;</th>
+<th id="T_94120_level0_col0" class="col_heading level0 col0" data-quarto-table-cell-role="th">accuracy</th>
+<th id="T_94120_level0_col1" class="col_heading level0 col1" data-quarto-table-cell-role="th">weighted F1</th>
+<th id="T_94120_level0_col2" class="col_heading level0 col2" data-quarto-table-cell-role="th">mean |month error|</th>
+</tr>
+<tr class="even">
+<th class="index_name level0" data-quarto-table-cell-role="th">model</th>
+<th class="blank col0" data-quarto-table-cell-role="th">&nbsp;</th>
+<th class="blank col1" data-quarto-table-cell-role="th">&nbsp;</th>
+<th class="blank col2" data-quarto-table-cell-role="th">&nbsp;</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th id="T_94120_level0_row0" class="row_heading level0 row0" data-quarto-table-cell-role="th">k-NN</th>
+<td id="T_94120_row0_col0" class="data row0 col0">0.233</td>
+<td id="T_94120_row0_col1" class="data row0 col1">0.230</td>
+<td id="T_94120_row0_col2" class="data row0 col2">2.135</td>
+</tr>
+<tr class="even">
+<th id="T_94120_level0_row1" class="row_heading level0 row1" data-quarto-table-cell-role="th">Logistic Regression</th>
+<td id="T_94120_row1_col0" class="data row1 col0">0.189</td>
+<td id="T_94120_row1_col1" class="data row1 col1">0.189</td>
+<td id="T_94120_row1_col2" class="data row1 col2">2.305</td>
+</tr>
+<tr class="odd">
+<th id="T_94120_level0_row2" class="row_heading level0 row2" data-quarto-table-cell-role="th">Random Forest</th>
+<td id="T_94120_row2_col0" class="data row2 col0">0.178</td>
+<td id="T_94120_row2_col1" class="data row2 col1">0.179</td>
+<td id="T_94120_row2_col2" class="data row2 col2">2.269</td>
+</tr>
+<tr class="even">
+<th id="T_94120_level0_row3" class="row_heading level0 row3" data-quarto-table-cell-role="th">Baseline (majority)</th>
+<td id="T_94120_row3_col0" class="data row3 col0">0.095</td>
+<td id="T_94120_row3_col1" class="data row3 col1">0.016</td>
+<td id="T_94120_row3_col2" class="data row3 col2">2.873</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p>Month turns out to be hard to predict:</p>
+<ul>
+<li>the best model, <strong>k-NN</strong>, gets <strong>23.3%</strong> of months exactly right, against 9.5% for the baseline;</li>
+<li>its average error is <strong>2.1 months</strong>, against about 3 months expected from random guessing (for 12 circular classes).</li>
+</ul>
+<p>There is a real signal, but a weak one.</p>
+<div id="cell-30" class="cell" data-execution_count="34">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>plot_confusion(month_models, month_results, y_month, idx_test, MONTH_LABELS, unit<span class="op">=</span><span class="st">"month"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="main_files/figure-html/cell-15-output-1.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>              precision    recall  f1-score   support
+
+           1       0.42      0.26      0.32        19
+           2       0.26      0.25      0.26        20
+           3       0.38      0.41      0.39        22
+           4       0.06      0.05      0.06        19
+           5       0.10      0.08      0.09        24
+           6       0.19      0.12      0.15        25
+           7       0.17      0.27      0.21        26
+           8       0.31      0.36      0.33        22
+           9       0.31      0.31      0.31        26
+          10       0.23      0.23      0.23        26
+          11       0.18      0.18      0.18        22
+          12       0.23      0.25      0.24        24
+
+    accuracy                           0.23       275
+   macro avg       0.24      0.23      0.23       275
+weighted avg       0.23      0.23      0.23       275
+</code></pre>
+</div>
+</div>
+<p>Errors spread across most of the matrix, though they lean toward <strong>neighboring months</strong>: April and May are confused with each other, and October, November and December with each other. Per-month recall ranges from 0.05 (April) to 0.41 (March); March (0.41) and August (0.36) are the most recognizable. The model also predicts July too often, drawing pages from most other months into it.</p>
+<div id="cell-32" class="cell" data-execution_count="35">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>plot_class_words(month_models, MONTH_LABELS, unit<span class="op">=</span><span class="st">"month"</span>, n_cols<span class="op">=</span><span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="main_files/figure-html/cell-16-output-1.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="year-of-publication" class="level2">
+<h2 class="anchored" data-anchor-id="year-of-publication">Year of Publication</h2>
+<p>This task uses split 2, stratified by year.</p>
+<section id="tuning-1" class="level3">
+<h3 class="anchored" data-anchor-id="tuning-1">Tuning</h3>
+<div id="cell-34" class="cell" data-execution_count="36">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a>year_tuning, year_models <span class="op">=</span> tune_and_test(y_year, average<span class="op">=</span><span class="st">"weighted"</span>, tr_idx<span class="op">=</span>idx_train_yr, va_idx<span class="op">=</span>idx_val_yr)</span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a>year_tuning</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="36">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">k features</th>
+<th data-quarto-table-cell-role="th">params</th>
+<th data-quarto-table-cell-role="th">val F1</th>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">model</th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Baseline (majority)</th>
+<td>all</td>
+<td>-</td>
+<td>0.052</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Logistic Regression</th>
+<td>all</td>
+<td>C=10</td>
+<td>0.562</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Random Forest</th>
+<td>all</td>
+<td>max_features=sqrt, n_estimators=300</td>
+<td>0.442</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">k-NN</th>
+<td>all</td>
+<td>n_neighbors=3, weights=distance</td>
+<td>0.594</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<p>This time <strong>k-NN leads on validation</strong> (0.594), ahead of logistic regression (0.562), with the random forest well behind (0.442). All three far exceed the baseline (0.052). Unlike the binary and month tasks, every model, the random forest included, keeps the <strong>full vocabulary</strong>: with ten classes to separate, more words carry useful information.</p>
+</section>
+<section id="results-on-the-test-set-1" class="level3">
+<h3 class="anchored" data-anchor-id="results-on-the-test-set-1">Results on the test set</h3>
+<div id="cell-36" class="cell" data-execution_count="37">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a>year_results, year_table <span class="op">=</span> evaluate_multiclass(year_models, y_year, idx_test_yr, YEAR_LABELS, unit<span class="op">=</span><span class="st">"year"</span>)</span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>year_table</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="37">
+<style type="text/css">
+#T_c13df_row0_col0, #T_c13df_row0_col1, #T_c13df_row0_col2 {
+  background-color: #d7dce3;
+}
+</style>
+
+<table id="T_c13df" class="caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th class="blank level0" data-quarto-table-cell-role="th">&nbsp;</th>
+<th id="T_c13df_level0_col0" class="col_heading level0 col0" data-quarto-table-cell-role="th">accuracy</th>
+<th id="T_c13df_level0_col1" class="col_heading level0 col1" data-quarto-table-cell-role="th">weighted F1</th>
+<th id="T_c13df_level0_col2" class="col_heading level0 col2" data-quarto-table-cell-role="th">mean |year error|</th>
+</tr>
+<tr class="even">
+<th class="index_name level0" data-quarto-table-cell-role="th">model</th>
+<th class="blank col0" data-quarto-table-cell-role="th">&nbsp;</th>
+<th class="blank col1" data-quarto-table-cell-role="th">&nbsp;</th>
+<th class="blank col2" data-quarto-table-cell-role="th">&nbsp;</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th id="T_c13df_level0_row0" class="row_heading level0 row0" data-quarto-table-cell-role="th">Logistic Regression</th>
+<td id="T_c13df_row0_col0" class="data row0 col0">0.593</td>
+<td id="T_c13df_row0_col1" class="data row0 col1">0.583</td>
+<td id="T_c13df_row0_col2" class="data row0 col2">0.829</td>
+</tr>
+<tr class="even">
+<th id="T_c13df_level0_row1" class="row_heading level0 row1" data-quarto-table-cell-role="th">k-NN</th>
+<td id="T_c13df_row1_col0" class="data row1 col0">0.575</td>
+<td id="T_c13df_row1_col1" class="data row1 col1">0.566</td>
+<td id="T_c13df_row1_col2" class="data row1 col2">0.985</td>
+</tr>
+<tr class="odd">
+<th id="T_c13df_level0_row2" class="row_heading level0 row2" data-quarto-table-cell-role="th">Random Forest</th>
+<td id="T_c13df_row2_col0" class="data row2 col0">0.509</td>
+<td id="T_c13df_row2_col1" class="data row2 col1">0.488</td>
+<td id="T_c13df_row2_col2" class="data row2 col2">1.265</td>
+</tr>
+<tr class="even">
+<th id="T_c13df_level0_row3" class="row_heading level0 row3" data-quarto-table-cell-role="th">Baseline (majority)</th>
+<td id="T_c13df_row3_col0" class="data row3 col0">0.178</td>
+<td id="T_c13df_row3_col1" class="data row3 col1">0.054</td>
+<td id="T_c13df_row3_col2" class="data row3 col2">2.080</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p>On the test set the order reverses, and <strong>logistic regression</strong> is best:</p>
+<ul>
+<li>it predicts the exact year for <strong>59%</strong> of test pages, against 18% for the baseline;</li>
+<li>its average error is <strong>0.83 years</strong>, against 2.08 for the baseline.</li>
+</ul>
+<p>k-NN, which led on validation, is close behind in accuracy (0.575), but its average error is larger (0.99 years): when it misses, it misses by more. With ten classes, logistic regression’s result is strong. A wrong guess is usually off by about one year.</p>
+<div id="cell-38" class="cell" data-execution_count="38">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a>plot_confusion(year_models, year_results, y_year, idx_test_yr, YEAR_LABELS, unit<span class="op">=</span><span class="st">"year"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="main_files/figure-html/cell-19-output-1.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>              precision    recall  f1-score   support
+
+        1771       0.00      0.00      0.00         5
+        1772       0.57      0.44      0.50         9
+        1773       0.43      0.21      0.29        14
+        1774       0.61      0.68      0.64        28
+        1775       0.55      0.73      0.63        30
+        1777       0.79      0.60      0.68        25
+        1778       0.46      0.46      0.46        28
+        1779       0.62      0.59      0.60        49
+        1780       0.57      0.68      0.62        41
+        1781       0.64      0.65      0.65        46
+
+    accuracy                           0.59       275
+   macro avg       0.52      0.51      0.51       275
+weighted avg       0.58      0.59      0.58       275
+</code></pre>
+</div>
+</div>
+<div id="cell-39" class="cell" data-execution_count="39">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a>plot_class_words(year_models, YEAR_LABELS, unit<span class="op">=</span><span class="st">"year"</span>, n_cols<span class="op">=</span><span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="main_files/figure-html/cell-20-output-1.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>The words most associated with each year line up closely with <strong>historical events</strong>:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Year</th>
+<th>Telling words</th>
+<th>Event</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1774</td>
+<td><code>tea</code>, <code>port</code>, <code>bill</code>, <code>province</code>, <code>colony</code></td>
+<td>The Boston Tea Party aftermath</td>
+</tr>
+<tr class="even">
+<td>1775</td>
+<td><code>rebellion</code>, <code>province</code>, <code>colony</code></td>
+<td>the Crown declares the colonies in rebellion</td>
+</tr>
+<tr class="odd">
+<td>1777</td>
+<td><code>enemy</code>, <code>aid</code>, <code>commanding</code>, <code>price</code></td>
+<td>First full year after independence</td>
+</tr>
+<tr class="even">
+<td>1778</td>
+<td><code>army</code>, <code>treaty</code>, <code>war</code>, <code>foreign</code>, <code>taxation</code></td>
+<td>The treaty of alliance with France</td>
+</tr>
+<tr class="odd">
+<td>1779</td>
+<td><code>depreciation</code>, <code>bread</code>, <code>destroy</code>, <code>ship</code></td>
+<td>Collapse of the Continental currency</td>
+</tr>
+<tr class="even">
+<td>1780</td>
+<td><code>honor</code>, <code>rebel</code>, <code>fleet</code>, <code>value</code></td>
+<td>The naval war</td>
+</tr>
+<tr class="odd">
+<td>1781</td>
+<td><code>convoy</code>, <code>fleet</code>, <code>property</code>, <code>payment</code></td>
+<td>The naval campaign that led to the battle of Yorktown</td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+</section>
+<section id="results-summary" class="level1">
+<h1>Results Summary</h1>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Task</th>
+<th>Best model</th>
+<th>Accuracy</th>
+<th>F1</th>
+<th>Other</th>
+<th>Baseline accuracy</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Binary (pre/post)</td>
+<td>Logistic regression</td>
+<td><strong>0.902</strong></td>
+<td>0.928</td>
+<td>ROC-AUC 0.974</td>
+<td>0.673</td>
+</tr>
+<tr class="even">
+<td>Year (10 classes)</td>
+<td>Logistic regression</td>
+<td><strong>0.593</strong></td>
+<td>0.583 (weighted)</td>
+<td>mean error 0.83 years</td>
+<td>0.178</td>
+</tr>
+<tr class="odd">
+<td>Month (12 classes)</td>
+<td>k-NN</td>
+<td><strong>0.233</strong></td>
+<td>0.230 (weighted)</td>
+<td>mean error 2.1 months</td>
+<td>0.095</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="discussion" class="level1">
+<h1>Discussion</h1>
+<section id="result-interpretation" class="level2">
+<h2 class="anchored" data-anchor-id="result-interpretation">Result interpretation</h2>
+<ul>
+<li><strong>The Declaration marks a sharp change in front-page language.</strong> A linear model separates pre- and post-independence pages with 90% accuracy and a ROC-AUC of 0.97, using only vocabulary. The year model confirms this independently: only 7% of its predictions land on the wrong side of 1776.</li>
+<li><strong>The change follows events.</strong> The words behind the predictions are not random. They track the move from colonial institutions (<code>province</code>, <code>colony</code>, <code>act</code>) to war (<code>enemy</code>, <code>army</code>, <code>fleet</code>), and individual years carry the marks of specific events: the Port Bill in 1774, rebellion in 1775, the French treaty in 1778, and currency depreciation in 1779.</li>
+<li><strong>Time works at the scale of years, not seasons.</strong> Year is predictable to within about a year. Month is only weakly predictable, and probably for reasons unrelated to seasons.</li>
+</ul>
+</section>
+<section id="best-models" class="level2">
+<h2 class="anchored" data-anchor-id="best-models">Best Models</h2>
+<ul>
+<li><strong>Logistic regression is the most reliable model overall.</strong> It wins the binary and year tasks, generalizes from validation to test better than k-NN, and its weights can be read directly.</li>
+<li><strong>k-NN</strong> ties or leads on validation in every task, and wins the month task on test. But it loses ground on test in the binary and year tasks.</li>
+</ul>
+</section>
+<section id="limitations" class="level2">
+<h2 class="anchored" data-anchor-id="limitations">Limitations</h2>
+<ul>
+<li><strong>Newspaper is a confound.</strong> Different titles cover different years, so part of what the models learn may be <em>which newspaper</em> a page comes from (using writing styles or recurrance notice and advertisement) rather than change over time.</li>
+<li><strong>Random splits allow near-duplicates across splits.</strong> Consecutive issues of one paper can land in train and test at the same time, which likely inflates the k-NN results, especially for month.</li>
+</ul>
+
+
+</section>
 </section>
 
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
-window.document.addEventListener("DOMContentLoaded", function (event) {
-  const toggleBodyColorMode = (bsSheetEl) => {
-    const mode = bsSheetEl.getAttribute("data-mode");
-    const bodyEl = window.document.querySelector("body");
-    if (mode === "dark") {
-      bodyEl.classList.add("quarto-dark");
-      bodyEl.classList.remove("quarto-light");
-    } else {
-      bodyEl.classList.add("quarto-light");
-      bodyEl.classList.remove("quarto-dark");
-    }
-  }
-  const toggleBodyColorPrimary = () => {
-    const bsSheetEl = window.document.querySelector("link#quarto-bootstrap");
-    if (bsSheetEl) {
-      toggleBodyColorMode(bsSheetEl);
-    }
-  }
-  toggleBodyColorPrimary();  
-  const icon = "";
-  const anchorJS = new window.AnchorJS();
-  anchorJS.options = {
-    placement: 'right',
-    icon: icon
-  };
-  anchorJS.add('.anchored');
-  const isCodeAnnotation = (el) => {
-    for (const clz of el.classList) {
-      if (clz.startsWith('code-annotation-')) {                     
-        return true;
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
       }
+      return false;
     }
-    return false;
-  }
-  const onCopySuccess = function(e) {
-    // button target
-    const button = e.trigger;
-    // don't keep focus
-    button.blur();
-    // flash "checked"
-    button.classList.add('code-copy-button-checked');
-    var currentTitle = button.getAttribute("title");
-    button.setAttribute("title", "Copied!");
-    let tooltip;
-    if (window.bootstrap) {
-      button.setAttribute("data-bs-toggle", "tooltip");
-      button.setAttribute("data-bs-placement", "left");
-      button.setAttribute("data-bs-title", "Copied!");
-      tooltip = new bootstrap.Tooltip(button, 
-        { trigger: "manual", 
-          customClass: "code-copy-button-tooltip",
-          offset: [0, -8]});
-      tooltip.show();    
-    }
-    setTimeout(function() {
-      if (tooltip) {
-        tooltip.hide();
-        button.removeAttribute("data-bs-title");
-        button.removeAttribute("data-bs-toggle");
-        button.removeAttribute("data-bs-placement");
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
       }
-      button.setAttribute("title", currentTitle);
-      button.classList.remove('code-copy-button-checked');
-    }, 1000);
-    // clear code selection
-    e.clearSelection();
-  }
-  const getTextToCopy = function(trigger) {
-      const codeEl = trigger.previousElementSibling.cloneNode(true);
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
       for (const childEl of codeEl.children) {
         if (isCodeAnnotation(childEl)) {
           childEl.remove();
         }
       }
       return codeEl.innerText;
-  }
-  const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
-    text: getTextToCopy
-  });
-  clipboard.on('success', onCopySuccess);
-  if (window.document.getElementById('quarto-embedded-source-code-modal')) {
-    const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
-      text: getTextToCopy,
-      container: window.document.getElementById('quarto-embedded-source-code-modal')
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
     });
-    clipboardModal.on('success', onCopySuccess);
-  }
-    var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
-    var mailtoRegex = new RegExp(/^mailto:/);
-      var filterRegex = new RegExp('/' + window.location.host + '/');
-    var isInternal = (href) => {
-        return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
     }
-    // Inspect non-navigation links and adorn them if external
- 	var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
-    for (var i=0; i<links.length; i++) {
-      const link = links[i];
-      if (!isInternal(link.href)) {
-        // undo the damage that might have been done by quarto-nav.js in the case of
-        // links that we want to consider external
-        if (link.dataset.originalHref !== undefined) {
-          link.href = link.dataset.originalHref;
-        }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
-    }
-  function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
-    const config = {
-      allowHTML: true,
-      maxWidth: 500,
-      delay: 100,
-      arrow: false,
-      appendTo: function(el) {
-          return el.parentElement;
-      },
-      interactive: true,
-      interactiveBorder: 10,
-      theme: 'quarto',
-      placement: 'bottom-start',
-    };
-    if (contentFn) {
-      config.content = contentFn;
-    }
-    if (onTriggerFn) {
-      config.onTrigger = onTriggerFn;
-    }
-    if (onUntriggerFn) {
-      config.onUntrigger = onUntriggerFn;
-    }
-    window.tippy(el, config); 
-  }
-  const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
-  for (var i=0; i<noterefs.length; i++) {
-    const ref = noterefs[i];
-    tippyHover(ref, function() {
-      // use id or data attribute instead here
-      let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
-      try { href = new URL(href).hash; } catch {}
-      const id = href.replace(/^#\/?/, "");
-      const note = window.document.getElementById(id);
-      if (note) {
-        return note.innerHTML;
-      } else {
-        return "";
-      }
-    });
-  }
-  const xrefs = window.document.querySelectorAll('a.quarto-xref');
-  const processXRef = (id, note) => {
-    // Strip column container classes
-    const stripColumnClz = (el) => {
-      el.classList.remove("page-full", "page-columns");
-      if (el.children) {
-        for (const child of el.children) {
-          stripColumnClz(child);
-        }
-      }
-    }
-    stripColumnClz(note)
-    if (id === null || id.startsWith('sec-')) {
-      // Special case sections, only their first couple elements
-      const container = document.createElement("div");
-      if (note.children && note.children.length > 2) {
-        container.appendChild(note.children[0].cloneNode(true));
-        for (let i = 1; i < note.children.length; i++) {
-          const child = note.children[i];
-          if (child.tagName === "P" && child.innerText === "") {
-            continue;
-          } else {
-            container.appendChild(child.cloneNode(true));
-            break;
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
           }
         }
-        if (window.Quarto?.typesetMath) {
-          window.Quarto.typesetMath(container);
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
         }
-        return container.innerHTML
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
       } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
         if (window.Quarto?.typesetMath) {
           window.Quarto.typesetMath(note);
         }
-        return note.innerHTML;
-      }
-    } else {
-      // Remove any anchor links if they are present
-      const anchorLink = note.querySelector('a.anchorjs-link');
-      if (anchorLink) {
-        anchorLink.remove();
-      }
-      if (window.Quarto?.typesetMath) {
-        window.Quarto.typesetMath(note);
-      }
-      if (note.classList.contains("callout")) {
-        return note.outerHTML;
-      } else {
-        return note.innerHTML;
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
       }
     }
-  }
-  for (var i=0; i<xrefs.length; i++) {
-    const xref = xrefs[i];
-    tippyHover(xref, undefined, function(instance) {
-      instance.disable();
-      let url = xref.getAttribute('href');
-      let hash = undefined; 
-      if (url.startsWith('#')) {
-        hash = url;
-      } else {
-        try { hash = new URL(url).hash; } catch {}
-      }
-      if (hash) {
-        const id = hash.replace(/^#\/?/, "");
-        const note = window.document.getElementById(id);
-        if (note !== null) {
-          try {
-            const html = processXRef(id, note.cloneNode(true));
-            instance.setContent(html);
-          } finally {
-            instance.enable();
-            instance.show();
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
           }
         } else {
-          // See if we can fetch this
-          fetch(url.split('#')[0])
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
           .then(res => res.text())
           .then(html => {
             const parser = new DOMParser();
             const htmlDoc = parser.parseFromString(html, "text/html");
-            const note = htmlDoc.getElementById(id);
+            const note = htmlDoc.querySelector('main.content');
             if (note !== null) {
-              const html = processXRef(id, note);
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
               instance.setContent(html);
             } 
           }).finally(() => {
@@ -505,185 +1948,161 @@ window.document.addEventListener("DOMContentLoaded", function (event) {
             instance.show();
           });
         }
-      } else {
-        // See if we can fetch a full url (with no hash to target)
-        // This is a special case and we should probably do some content thinning / targeting
-        fetch(url)
-        .then(res => res.text())
-        .then(html => {
-          const parser = new DOMParser();
-          const htmlDoc = parser.parseFromString(html, "text/html");
-          const note = htmlDoc.querySelector('main.content');
-          if (note !== null) {
-            // This should only happen for chapter cross references
-            // (since there is no id in the URL)
-            // remove the first header
-            if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
-              note.children[0].remove();
-            }
-            const html = processXRef(null, note);
-            instance.setContent(html);
-          } 
-        }).finally(() => {
-          instance.enable();
-          instance.show();
-        });
-      }
-    }, function(instance) {
-    });
-  }
-      let selectedAnnoteEl;
-      const selectorForAnnotation = ( cell, annotation) => {
-        let cellAttr = 'data-code-cell="' + cell + '"';
-        let lineAttr = 'data-code-annotation="' +  annotation + '"';
-        const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
-        return selector;
-      }
-      const selectCodeLines = (annoteEl) => {
-        const doc = window.document;
-        const targetCell = annoteEl.getAttribute("data-target-cell");
-        const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
-        const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
-        const lines = annoteSpan.getAttribute("data-code-lines").split(",");
-        const lineIds = lines.map((line) => {
-          return targetCell + "-" + line;
-        })
-        let top = null;
-        let height = null;
-        let parent = null;
-        if (lineIds.length > 0) {
-            //compute the position of the single el (top and bottom and make a div)
-            const el = window.document.getElementById(lineIds[0]);
-            top = el.offsetTop;
-            height = el.offsetHeight;
-            parent = el.parentElement.parentElement;
-          if (lineIds.length > 1) {
-            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-            const bottom = lastEl.offsetTop + lastEl.offsetHeight;
-            height = bottom - top;
-          }
-          if (top !== null && height !== null && parent !== null) {
-            // cook up a div (if necessary) and position it 
-            let div = window.document.getElementById("code-annotation-line-highlight");
-            if (div === null) {
-              div = window.document.createElement("div");
-              div.setAttribute("id", "code-annotation-line-highlight");
-              div.style.position = 'absolute';
-              parent.appendChild(div);
-            }
-            div.style.top = top - 2 + "px";
-            div.style.height = height + 4 + "px";
-            div.style.left = 0;
-            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
-            if (gutterDiv === null) {
-              gutterDiv = window.document.createElement("div");
-              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
-              gutterDiv.style.position = 'absolute';
-              const codeCell = window.document.getElementById(targetCell);
-              const gutter = codeCell.querySelector('.code-annotation-gutter');
-              gutter.appendChild(gutterDiv);
-            }
-            gutterDiv.style.top = top - 2 + "px";
-            gutterDiv.style.height = height + 4 + "px";
-          }
-          selectedAnnoteEl = annoteEl;
-        }
-      };
-      const unselectCodeLines = () => {
-        const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
-        elementsIds.forEach((elId) => {
-          const div = window.document.getElementById(elId);
-          if (div) {
-            div.remove();
-          }
-        });
-        selectedAnnoteEl = undefined;
-      };
-        // Handle positioning of the toggle
-    window.addEventListener(
-      "resize",
-      throttle(() => {
-        elRect = undefined;
-        if (selectedAnnoteEl) {
-          selectCodeLines(selectedAnnoteEl);
-        }
-      }, 10)
-    );
-    function throttle(fn, ms) {
-    let throttle = false;
-    let timer;
-      return (...args) => {
-        if(!throttle) { // first call gets through
-            fn.apply(this, args);
-            throttle = true;
-        } else { // all the others get throttled
-            if(timer) clearTimeout(timer); // cancel #2
-            timer = setTimeout(() => {
-              fn.apply(this, args);
-              timer = throttle = false;
-            }, ms);
-        }
-      };
-    }
-      // Attach click handler to the DT
-      const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
-      for (const annoteDlNode of annoteDls) {
-        annoteDlNode.addEventListener('click', (event) => {
-          const clickedEl = event.target;
-          if (clickedEl !== selectedAnnoteEl) {
-            unselectCodeLines();
-            const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
-            if (activeEl) {
-              activeEl.classList.remove('code-annotation-active');
-            }
-            selectCodeLines(clickedEl);
-            clickedEl.classList.add('code-annotation-active');
-          } else {
-            // Unselect the line
-            unselectCodeLines();
-            clickedEl.classList.remove('code-annotation-active');
-          }
-        });
-      }
-  const findCites = (el) => {
-    const parentEl = el.parentElement;
-    if (parentEl) {
-      const cites = parentEl.dataset.cites;
-      if (cites) {
-        return {
-          el,
-          cites: cites.split(' ')
-        };
-      } else {
-        return findCites(el.parentElement)
-      }
-    } else {
-      return undefined;
-    }
-  };
-  var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
-  for (var i=0; i<bibliorefs.length; i++) {
-    const ref = bibliorefs[i];
-    const citeInfo = findCites(ref);
-    if (citeInfo) {
-      tippyHover(citeInfo.el, function() {
-        var popup = window.document.createElement('div');
-        citeInfo.cites.forEach(function(cite) {
-          var citeDiv = window.document.createElement('div');
-          citeDiv.classList.add('hanging-indent');
-          citeDiv.classList.add('csl-entry');
-          var biblioDiv = window.document.getElementById('ref-' + cite);
-          if (biblioDiv) {
-            citeDiv.innerHTML = biblioDiv.innerHTML;
-          }
-          popup.appendChild(citeDiv);
-        });
-        return popup.innerHTML;
+      }, function(instance) {
       });
     }
-  }
-});
-</script>
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
 </div> <!-- /content -->
 
 

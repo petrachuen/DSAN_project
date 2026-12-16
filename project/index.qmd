@@ -1,83 +1,100 @@
 ---
-title: "Landing page"
+title: "From Province to Nation"
+subtitle: "How time and events reshaped the front pages of American newspapers before and after the Declaration of Independence"
+format:
+  html:
+    toc: true
 ---
 
-**Audio instructions:**
+## Reading the Revolution, one front page at a time
 
-If you want, you can listen to the instructions:
+Before independence, the word that most clearly marked a colonial newspaper's front page was **province**. After the events that changed the United States forever, the word was **enemy**.
 
-<audio controls><source src="audio/landing-page-instructions.mp3" type="audio/mpeg"></audio>
+This project reads **1,830 newspaper front pages printed between 1771 and 1781**, digitized by the Library of Congress, and asks what a decade of historic events did to the language of the American press. Instead of reading a few famous issues closely, it uses data science to read *all* of them at once: counting, comparing and modeling the words that filled the front page in the five years before the Declaration of Independence and the five years after it.
 
-<sup> **Source**: Text-to-speech conversion done with Amazon Polly on AWS </sup>
+## Motivation
 
-`Note`: These audio instructions should not be included in your final submission or repository, once you are done wiht them, please delete the files and remove them from the website. 
+Newspapers were the mass medium of the Revolutionary era. Printers reprinted each other's reports, published political essays alongside shipping notices and advertisements, and decided what readers saw first. The front page is therefore a weekly record of what mattered to the public, and of how it was described.
 
-## Getting Started
+Historians have long studied the colonial press, but usually by close reading of selected articles. Digitized collections now make it possible to ask questions *across the whole record*:
 
-To begin the project, first read the instruction document ([click here](instructions/overview.qmd)). This document is also accessible from the navigation bar.
+- Did the language of the press change suddenly with independence, or gradually over years?
+- Can specific events (the Tea Party, the outbreak of war, the French alliance) be seen in word use?
+- How much of what looks like change over time is really a difference between newspapers?
 
-Once you’ve completed that, you can proceed with the instructions found throughout the website.
+Answering this questions is not only leading to us knowing more about the American Revolution but will provide us with the pathways to work with textual artifacts that did not survive as a whole, artifacts that are in fractures or incomplete. This pipeline can be an assistant in the future in recovering time of printing or producing to this artifacts.
 
-## What to Include on This Page
+### Research questions
 
-This is the landing page for your project. Content from this page can be reused in sections of your final report.
+1.  **Before and after:** Did the vocabulary of newspaper front pages change measurably before and after the declaration of independence?
+2.  **What changed:** Which words most clearly distinguish front pages printed before independence from those printed after it?
+3.  **Events in the text:** Do individual years carry the marks of specific events in the history?
+4.  **Time scale:** Does front-page content follow the *calendar*, with a seasonal or monthly pattern, as well as *history*? How precisely can the year or month of a page be predicted?
+5.  **Confounds and data quality:** How much of the apparent change over time reflects *which newspapers survive* from each year, or differences in OCR quality, rather than real change in language?
 
-### Create an "About You" Page  
+## In Data Science Terms
 
-- Develop your "About You" page. You can reuse content from previous assignments.
-- You can include the content here or on a separate page.
-   - It’s recommended to create one "About You" page for all DSAN projects, with links to your various class projects.
+- Can a **binary classifier** on TF-IDF features separate pre- and post-Declaration pages better than a majority-class baseline? Which model (logistic regression, random forest, *k*-nearest neighbors) performs best, and why?
+- How accurate are **multi-class classifiers** for year and month? When they are wrong, how far off are they?
+- Do **PCA and t-SNE** reveal structure in the corpus, and do **K-Means, DBSCAN and hierarchical clustering** recover groups that match period, year or newspaper?
+- How should noisy **OCR text** be cleaned to keep meaningful words while removing recognition errors?
 
-### Create a Landing Page for Your Project  
+## How the project works
 
-- Summarize your topic, its significance, related work, and the questions you plan to explore.
-- Draft an introduction with at least **5 research questions**. These may evolve as your project progresses, since data science is an iterative process.
-- Include your data science questions on this page.
+```{mermaid}
+flowchart LR
+    A["Library of Congress<br/>loc.gov API"] --> B["Data collection<br/>metadata for 3,204 pages<br/>2,090 OCR text files"]
+    B --> C["Data cleaning<br/>stop words, dictionary filter<br/>1,830 labeled pages"]
+    C --> D["Exploratory analysis<br/>word frequencies, distinctive words,<br/>page features"]
+    D --> E["Supervised learning<br/>pre/post, year, month"]
+    E --> G["Findings"]
+    F --> G
+```
 
-### Literature review
+| Key topic | What it covers |
+|------------------------------------|------------------------------------|
+| **Data collection** | Querying the loc.gov JSON API within its rate limits; downloading metadata and OCR text |
+| **Text cleaning** | Tokenizing, stop-word removal, dictionary filtering of OCR errors, labeling by date |
+| **Exploratory analysis** | Coverage by year and newspaper, page features, most frequent and most distinctive words |
+| **Supervised learning** | TF-IDF features, chi-squared feature selection, logistic regression, random forest, *k*-NN |
 
-Once you decide on a topic, you should `ALWAYS START WITH A LITERATURE REVIEW`, this is particularly important for academic projects.
+## Historical context
 
-The literature review is the most important part of most projects. 
+| Date | Event | Period in this project |
+|------------------------|------------------------|------------------------|
+| Dec 1773 | Boston Tea Party | Pre |
+| 1774 | Coercive Acts, including the Boston Port Bill; First Continental Congress | Pre |
+| Apr 1775 | Battles of Lexington and Concord; war begins | Pre |
+| Aug 1775 | The Crown proclaims the colonies in rebellion | Pre |
+| **4 Jul 1776** | **Declaration of Independence** | *Excluded (boundary year)* |
+| Feb 1778 | Treaty of alliance with France | Post |
+| 1779 | Collapse in value of the Continental currency | Post |
+| Oct 1781 | British surrender at Yorktown | Post |
 
-It allows you to; 
+## A sneak peak to some findings
 
-* 1. Determine what is already known and what has already been tried, so that you `don't re-invent the wheel`.
-* 2. It makes you more of a subject matter expert, allowing you to `ask the right questions`, `target impactful projects`, and `communicate with other professionals`.
+- **Independence left a clear mark on the front page.** Using only its words, a logistic regression model identifies whether a page was printed before or after the Declaration about **90% of the time** (ROC-AUC 0.97).
+- **From colonial government to war.** The most distinctive words before independence are `province`, `colony`, `charter` and `committee`. After it they are `enemy`, `army`, `fleet` and `war`, along with the wartime economy: `money`, `depreciation`, `debt`.
+- **Years carry their events.** `tea`, `port` and `bill` mark 1774; `rebellion` marks 1775; `treaty` marks 1778; and `depreciation` marks 1779. A model predicts the year of a page to within about one year on average.
+- **History, not seasons.** The month of a page is only weakly predictable, and mostly through advertisements reprinted in consecutive issues rather than seasonal topics.
+- **Newspapers matter.** Without labels, pages group mostly by newspaper and type of content. Separating real change over time from differences between newspapers is one of the project's central challenges.
 
-> Doing a project that you think will change the world, only to find at the end that a very similar version of your project was already done in the 1980's, isn't a great use of time.
+## Who this is for
 
-In this section, please do a literature review and cite at least **3 academic publications** per group member, and include **internal academic citations**.
+- **Data scientists** interested in applying NLP and machine learning to noisy historical text.
+- **Historians and digital humanities researchers** curious about what large-scale text analysis can, and cannot, reveal about the Revolutionary press.
+- **Archivists and librarians** working with digitized newspaper collections and OCR data.
+- **Curious readers** who want to see the American Revolution through the words of its newspapers.
 
-**Optional**: Consider using LLM tools to 10X your literature review, e.g. instead of focusing on 3 papers, aim for 30 or more
+## Related work
 
-By following these steps, you can 10X the efficiency of your literature review process, gaining more insights while minimizing the time spent on manual reading.
+- **Library of Congress, Chronicling America** and its [data-exploration notebooks](https://github.com/LibraryOfCongress/data-exploration), on which this project's data collection code is based.
 
-1. **Expand Your Literature Search**  
-   Aim to gather a larger pool of papers. Use academic databases (Google Scholar, arXiv, etc.) to find relevant studies and ensure a broad scope.
+## Explore the project
 
-2. **Skim the Abstracts**  
-   Read the abstracts of each paper to quickly understand their focus and identify those most relevant to your topic. Prioritize these papers for deeper analysis.
+Start with how the data was gathered, or jump straight to the results:
 
-3. **Use LLM Tools for Summarization**  
-   Upload the selected papers to an LLM tool capable of text summarization. Have it condense the main points of each paper into a concise, manageable summary (e.g., condense hundreds of pages into a 10-page summary). Carefully review this summary to absorb the key insights.
-
-4. **Leverage Interactive LLM Tools**  
-   Use tools like NotebookLM or other AI-based text digesters to ask specific, targeted questions about the papers:
-   - Example questions:
-     - "In the papers uploaded, did any of them explore XYZ?"
-     - "Which paper is most closely related to the following project idea: [explain idea]?"
-   These tools will help you quickly extract relevant information without re-reading entire papers.
-
-
-## Additional Ideas for things to include 
-
-- **Audience**: Who is this for? Data professionals, businesses, researchers, or curious readers.
-- **Headline**: A captivating title introducing the data science theme (e.g., "Unlocking Insights Through Data Stories").
-- **Introduction**: A brief, engaging overview of what the website offers (e.g., data-driven stories, insights, or case studies).
-- **Questions You Are Addressing**: What do you hope to learn?
-- **Motivation**: Explain why this topic matters, highlighting the importance of data in solving real-world problems.
-- **Key Topics**: List the main focus areas (e.g., machine learning, data visualization, predictive modeling).
-- **Use Cases/Examples**: A brief teaser of compelling stories or case studies you’ve worked on.
-- **Call to Action**: Invite visitors to explore the content, follow along, or contact you for more information.
-- **Visual/Infographic**: Add a simple graphic or visual element to make the page more dynamic.
+- [Data Collection](technical-details/data-collection/main.ipynb): querying the Library of Congress API
+- [Data Cleaning](technical-details/data-cleaning/main.ipynb): turning OCR text into usable words
+- [Exploratory Data Analysis](technical-details/eda/main.ipynb): what the corpus looks like
+- [Supervised Learning](technical-details/supervised-learning/main.ipynb): predicting period, year and month

@@ -1,12 +1,35 @@
 # Overview
 
-In this section, provide a high-level overview for technical staff, summarizing the key tasks and processes carried out here. Include the following elements:
+One of the challenges when it comes to archival work is working with incomplete artifacts such as a text-based artifact (newspaper, book, letters, etc.) that only several pages or few fractions have survived. We want to developed a method to recognized pattern in existed text to be able to put them into a group classified by time or any other possibilities.
 
-- **Goals**: Clearly define the purpose of the tasks or analysis being conducted.
-- **Motivation**: Explain the reasoning behind the work, such as solving a specific problem, improving a system, or optimizing performance.
-- **Objectives**: Outline the specific outcomes you aim to achieve, whether it's implementing a solution, analyzing data, or building a model.
+To do this, we focused on using newspaper in this project and narrow the time and place to the United States in revolution era as it is the means of how people preceived the situation in the colonies and the new country. The questions we are trying to answer is ***What effect did time and events have on the front pages of American newspapers before and after the Declaration of Independence?***
 
-This overview should give technical staff a clear understanding of the context and importance of the work, while guiding them on what to focus on in the details that follow.
+------------------------------------------------------------------------
 
+## What this page is about
 
-One of the challenges when it comes to archival work is working with incomplete artifacts such as a text-based artifact (newspaper, book, letters, etc.) that only several pages have survived. We want to developed a method to recognized pattern in existed text using newspaper. 
+This page documents the data collection process, with the goal of retriving text of the front page of the newspaper in the United States from 1771 to 1781 (five years before and after the Declaration of Independence). Then, we will work with two formats of data
+
+- **Text:** the OCR (optical character recognition) transcription of each front page.
+- **Tabular:** one row of metadata per page (title, issue date, place, contributor, link to the text).
+
+## Goal
+
+To answered the research question, we are looking to answered the following with the collected data
+
+- Does the language of front pages change measurably after July 1776?
+- Can the time of printing (year, month) be recovered from the text alone?
+
+------------------------------------------------------------------------
+
+# Data Source
+
+All data for this project comes from [**Chronicling America**](https://www.loc.gov/collections/chronicling-america/), the Library of Congress collection of digitized historic American Newspapers. The collection is accessed through [**loc.gov JSON/YAML API**](https://www.loc.gov/apis/json-and-yaml/). The API is public and needs no key or registration. Requests follow the pattern
+
+```         
+https://www.loc.gov/collections/chronicling-america/?{query parameters}&fo=json
+```
+
+where `fo=json` asks for JSON instead of a web page.
+
+The code on this page is adapted from the Library of Congress's own example notebooks in the [data-exploration repository](https://github.com/LibraryOfCongress/data-exploration), created by NDNP staff in the Serial and Government Publications Division.
