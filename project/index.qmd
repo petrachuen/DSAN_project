@@ -34,7 +34,6 @@ flowchart LR
     C --> D["Exploratory analysis<br/>word frequencies, distinctive words,<br/>page features"]
     D --> E["Supervised learning<br/>pre/post, year, month"]
     E --> G["Findings"]
-    F --> G
 ```
 
 | Key topic | What it covers |
